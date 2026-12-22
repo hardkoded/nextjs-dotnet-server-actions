@@ -4,13 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsc -p ../../packages/nextjs-dotnet-server-actions && next build",
+    "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.5.3",
-    "@hardkoded/nextjs-dotnet-server-actions": "*",
+    "@hardkoded/nextjs-dotnet-server-actions": "0.1.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

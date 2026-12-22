@@ -34,14 +34,13 @@ the backend only through Server Actions.
   so a sign-in can stop being valid. A real app needs a database and a
   [persisted Data Protection key ring](https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview).
 - **The container listens on `$PORT`**, which the Dockerfile passes to Kestrel.
-- **The Docker build context is the repository root**, because the demo references the library as
-  a project. An app that uses the NuGet package can keep the Dockerfile and its context in the
-  backend folder.
+- **Each service builds from its own folder.** The demo uses the published NuGet and npm packages,
+  so neither service needs the rest of the repository.
 
 ## Try the container locally
 
 ```bash
-docker build -f demo/api/Dockerfile -t demo-api .
+docker build -t demo-api demo/api
 ```
 
 ```bash
@@ -49,5 +48,5 @@ docker run --rm -p 5000:5000 -e PORT=5000 -e DOTNET_ACTIONS_SECRET=dev-secret de
 ```
 
 ```bash
-DOTNET_ACTIONS_SECRET=dev-secret npm run dev -w demo-web
+DOTNET_ACTIONS_SECRET=dev-secret npm run dev --prefix demo/web
 ```

@@ -144,7 +144,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | --- | --- |
 | `src/NextDotnet.ServerActions` | The .NET library (net8.0, net10.0). |
 | `packages/nextjs-dotnet-server-actions` | The npm runtime used by the generated code. |
-| `demo/api`, `demo/web` | A todo app: cookie sign-in, forms, optimistic updates. |
+| `demo/api`, `demo/web` | A todo app that uses the published packages: cookie sign-in, forms, optimistic updates. |
 | `tests` | Tests of the endpoint, the binder and the generator. |
 | `docs/protocol.md` | The wire protocol. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel. |
@@ -154,11 +154,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 ### Run the demo
 
 ```bash
-npm install
-```
-
-```bash
-npm run build
+npm install --prefix demo/web
 ```
 
 ```bash
@@ -166,7 +162,7 @@ dotnet run --project demo/api
 ```
 
 ```bash
-npm run dev -w demo-web
+npm run dev --prefix demo/web
 ```
 
 Open http://localhost:3000.
@@ -183,7 +179,7 @@ dotnet test
 ```
 
 ```bash
-npm test
+npm install && npm test
 ```
 
 ## For coding agents

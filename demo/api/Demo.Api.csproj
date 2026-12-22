@@ -6,7 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
-  <ItemGroup>
+  <!-- The demo uses the published package, as an app would. To try the library in this repository:
+       dotnet run -p:UseLocalLibrary=true -->
+  <ItemGroup Condition="'$(UseLocalLibrary)' != 'true'">
+    <PackageReference Include="NextDotnet.ServerActions" Version="0.1.2" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseLocalLibrary)' == 'true'">
     <ProjectReference Include="..\..\src\NextDotnet.ServerActions\NextDotnet.ServerActions.csproj" />
   </ItemGroup>
 

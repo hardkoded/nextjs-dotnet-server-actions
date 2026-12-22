@@ -1,10 +1,7 @@
-# The build context is the repository root, because the demo references the library as a project:
-#   docker build -f demo/api/Dockerfile -t demo-api .
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
-WORKDIR /repo
-COPY src/NextDotnet.ServerActions/ src/NextDotnet.ServerActions/
-COPY demo/api/ demo/api/
-RUN dotnet publish demo/api -c Release -o /app
+WORKDIR /src
+COPY . .
+RUN dotnet publish Demo.Api.csproj -c Release -o /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app

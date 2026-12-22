@@ -2,8 +2,7 @@
   "name": "nextjs-dotnet-server-actions",
   "private": true,
   "workspaces": [
-    "packages/*",
-    "demo/web"
+    "packages/*"
   ],
   "scripts": {
     "build": "npm run build -w @hardkoded/nextjs-dotnet-server-actions",

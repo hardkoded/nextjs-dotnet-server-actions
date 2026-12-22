@@ -10,8 +10,8 @@
     },
     "api": {
       "runtime": "container",
-      "root": ".",
-      "entrypoint": "demo/api/Dockerfile"
+      "root": "demo/api/",
+      "entrypoint": "Dockerfile"
     }
   },
   "rewrites": [
