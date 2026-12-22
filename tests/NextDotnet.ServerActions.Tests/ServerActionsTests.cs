@@ -245,8 +245,8 @@ public sealed class ServerActionsTests
 
         var sample = files["sample.ts"];
         Assert.StartsWith("'use server'\n", sample);
-        Assert.Contains("import { callAction } from '@hardkoded/next-dotnet-actions/server'", sample);
-        Assert.Contains("import type { ActionState } from '@hardkoded/next-dotnet-actions'", sample);
+        Assert.Contains("import { callAction } from '@hardkoded/nextjs-dotnet-server-actions/server'", sample);
+        Assert.Contains("import type { ActionState } from '@hardkoded/nextjs-dotnet-server-actions'", sample);
         Assert.Contains("import type { Item, PageOfItem } from './types'", sample);
         Assert.Contains("export async function greet(name: string): Promise<string> {\n  return callAction<string>('sample/greet', [name])", sample);
         Assert.Contains("export async function echo(item: Item): Promise<Item>", sample);

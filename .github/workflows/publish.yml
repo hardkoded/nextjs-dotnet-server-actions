@@ -5,7 +5,7 @@ name: Publish
 #
 # - NextDotnet.ServerActions to nuget.org. The trusted publishing policy there must name this
 #   repository and this file (publish.yml).
-# - @hardkoded/next-dotnet-actions to npmjs.com. The package's trusted publisher there must name
+# - @hardkoded/nextjs-dotnet-server-actions to npmjs.com. The package's trusted publisher there must name
 #   this repository and this file too.
 
 on:
@@ -80,8 +80,8 @@ jobs:
           INPUT: ${{ inputs.version }}
         run: |
           version="${INPUT:-${TAG#v}}"
-          if [ -n "$version" ]; then npm version "$version" --no-git-tag-version -w @hardkoded/next-dotnet-actions; fi
+          if [ -n "$version" ]; then npm version "$version" --no-git-tag-version -w @hardkoded/nextjs-dotnet-server-actions; fi
 
-      - run: npm test -w @hardkoded/next-dotnet-actions
+      - run: npm test -w @hardkoded/nextjs-dotnet-server-actions
 
-      - run: npm publish -w @hardkoded/next-dotnet-actions
+      - run: npm publish -w @hardkoded/nextjs-dotnet-server-actions

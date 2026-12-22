@@ -1,5 +1,5 @@
 {
-  "name": "@hardkoded/next-dotnet-actions",
+  "name": "@hardkoded/nextjs-dotnet-server-actions",
   "version": "0.1.0",
   "description": "Runtime of NextDotnet.ServerActions: calls server actions written in .NET from Next.js.",
   "license": "MIT",

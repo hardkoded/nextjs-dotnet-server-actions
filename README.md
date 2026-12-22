@@ -86,7 +86,7 @@ app.Run();
 ### Next.js
 
 ```bash
-npm install @hardkoded/next-dotnet-actions
+npm install @hardkoded/nextjs-dotnet-server-actions
 ```
 
 | Variable | |
@@ -143,7 +143,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | Path | |
 | --- | --- |
 | `src/NextDotnet.ServerActions` | The .NET library (net8.0, net10.0). |
-| `packages/next-dotnet-actions` | The npm runtime used by the generated code. |
+| `packages/nextjs-dotnet-server-actions` | The npm runtime used by the generated code. |
 | `demo/api`, `demo/web` | A todo app: cookie sign-in, forms, optimistic updates. |
 | `tests` | Tests of the endpoint, the binder and the generator. |
 | `docs/protocol.md` | The wire protocol. |

@@ -105,7 +105,7 @@ async function relayCookies(response: Response): Promise<void> {
     } catch {
       // Cookies can only be set while an action or a route handler runs. A generated function
       // called while a page renders can read, but what it sets is dropped.
-      console.warn(`[next-dotnet-actions] The cookie '${cookie.name}' was not set: this call was not made from a Server Action.`)
+      console.warn(`[nextjs-dotnet-server-actions] The cookie '${cookie.name}' was not set: this call was not made from a Server Action.`)
     }
   }
 }
@@ -133,7 +133,7 @@ function applyEffect(effect: Exclude<Effect, { type: 'redirect' }>): void {
       break
     case 'refresh':
       if (next.refresh) next.refresh()
-      else console.warn('[next-dotnet-actions] refresh() needs Next.js 16.')
+      else console.warn('[nextjs-dotnet-server-actions] refresh() needs Next.js 16.')
       break
   }
 }

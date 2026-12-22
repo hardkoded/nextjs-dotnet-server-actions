@@ -1,4 +1,4 @@
-# @hardkoded/next-dotnet-actions
+# @hardkoded/nextjs-dotnet-server-actions
 
 The Next.js runtime of [NextDotnet.ServerActions](https://github.com/hardkoded/nextjs-dotnet-server-actions):
 Server Actions written in C#.
@@ -8,7 +8,7 @@ functions import `callAction` from this package, which forwards the call to your
 backend and applies what the method asked for: revalidation, refresh, redirect and cookies.
 
 ```bash
-npm install @hardkoded/next-dotnet-actions
+npm install @hardkoded/nextjs-dotnet-server-actions
 ```
 
 | Variable | |

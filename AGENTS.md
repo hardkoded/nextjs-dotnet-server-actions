@@ -13,7 +13,7 @@ apps that use the library copy.
 | Path | What |
 | --- | --- |
 | `src/NextDotnet.ServerActions` | The NuGet package (net8.0 and net10.0). |
-| `packages/next-dotnet-actions` | The npm runtime the generated code imports, published as `@hardkoded/next-dotnet-actions`. |
+| `packages/nextjs-dotnet-server-actions` | The npm runtime the generated code imports, published as `@hardkoded/nextjs-dotnet-server-actions`. |
 | `tests/NextDotnet.ServerActions.Tests` | xUnit tests against an in-memory server. |
 | `demo/api`, `demo/web` | ASP.NET Core backend and Next.js app that use both. |
 | `docs/protocol.md` | The contract between the two halves. |
@@ -41,7 +41,7 @@ npm run build -w demo-web                                       # typechecks and
 ```
 
 Run the demo with two terminals: `dotnet run --project demo/api` (port 5000) and
-`npm run dev -w demo-web` (port 3000). After changing `packages/next-dotnet-actions/src`, run
+`npm run dev -w demo-web` (port 3000). After changing `packages/nextjs-dotnet-server-actions/src`, run
 `npm run build` before the demo sees it.
 
 ## Rules
@@ -50,7 +50,7 @@ Run the demo with two terminals: `dotnet run --project demo/api` (port 5000) and
   the result; CI fails on stale files.
 - **`dotnet test`, `npm test` and `npm run build -w demo-web` must pass.**
 - **The two halves change together.** A change to the request, the response or the effects touches
-  `ServerActionEndpoint.cs`, `packages/next-dotnet-actions/src`, `docs/protocol.md` and the tests of both.
+  `ServerActionEndpoint.cs`, `packages/nextjs-dotnet-server-actions/src`, `docs/protocol.md` and the tests of both.
 - **Add a test for every behaviour**: `ServerActionsTests.cs` for the backend and the generator,
   `test/wire.test.js` for the runtime.
 - **Verify in a browser** before calling a change to the request path done: sign in, add a todo with
@@ -65,5 +65,5 @@ Run the demo with two terminals: `dotnet run --project demo/api` (port 5000) and
 `.github/workflows/publish.yml` publishes the NuGet package with nuget.org trusted publishing when a
 GitHub release is published (the tag, without `v`, is the version) or when run by hand. It needs
 the `NUGET_USER` secret: the nuget.org profile name. The same workflow publishes
-`@hardkoded/next-dotnet-actions` to npm with npm trusted publishing, at the same version. Release
+`@hardkoded/nextjs-dotnet-server-actions` to npm with npm trusted publishing, at the same version. Release
 both together: the generated code and the runtime must match.

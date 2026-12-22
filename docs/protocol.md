@@ -1,6 +1,6 @@
 # Wire protocol
 
-The contract between the generated TypeScript (through `callAction` of `@hardkoded/next-dotnet-actions`) and
+The contract between the generated TypeScript (through `callAction` of `@hardkoded/nextjs-dotnet-server-actions`) and
 the ASP.NET Core endpoint. Only the Next.js server speaks it; browsers never do.
 
 ## Request

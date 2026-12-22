@@ -118,7 +118,7 @@ works unchanged.
 - **Event handler:** inside `startTransition(async () => { await setTodoDone(id, true) })`.
 - **Server component, to read data:** `const todos = await getTodos()`. It works because the
   functions are plain async functions on the server; cookies cannot be set from there.
-- Import types from the generated `types.ts`, and `ActionState` from `@hardkoded/next-dotnet-actions`.
+- Import types from the generated `types.ts`, and `ActionState` from `@hardkoded/nextjs-dotnet-server-actions`.
 
 ## Checklist for a new action
 
