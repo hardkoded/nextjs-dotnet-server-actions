@@ -1,8 +1,4 @@
 <Solution>
-  <Folder Name="/demo/" />
-  <Folder Name="/demo/api/">
-    <Project Path="demo/api/Demo.Api.csproj" />
-  </Folder>
   <Folder Name="/src/">
     <Project Path="src/NextDotnet.ServerActions/NextDotnet.ServerActions.csproj" />
   </Folder>
