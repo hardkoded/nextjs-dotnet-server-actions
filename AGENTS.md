@@ -63,7 +63,7 @@ Run the demo with two terminals: `dotnet run --project demo/api` (port 5000) and
 ## Releasing
 
 `.github/workflows/publish.yml` publishes the NuGet package with nuget.org trusted publishing when a
-GitHub release is published (the tag, without `v`, is the version) or when run by hand. It needs
-the `NUGET_USER` secret: the nuget.org profile name. The same workflow publishes
+GitHub release is published (the tag, without `v`, is the version) or when run by hand. It
+needs no secrets. A version that a registry already has is skipped, so a run can be repeated. The same workflow publishes
 `@hardkoded/nextjs-dotnet-server-actions` to npm with npm trusted publishing, at the same version. Release
 both together: the generated code and the runtime must match.
