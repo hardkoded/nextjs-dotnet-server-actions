@@ -146,7 +146,8 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | `demo/api`, `demo/web` | A todo app: cookie sign-in, forms, optimistic updates. |
 | `tests` | Tests of the endpoint, the binder and the generator. |
 | `docs/protocol.md` | The wire protocol. |
-| `.claude/skills`, `AGENTS.md` | Instructions for coding agents. |
+| `.claude/skills/dotnet-server-actions` | The skill for agents that use the library. |
+| `AGENTS.md` | The guide for agents that work on this repository. |
 
 ### Run the demo
 
@@ -180,9 +181,9 @@ npm test
 
 ## For coding agents
 
-`AGENTS.md` and the skills in `.claude/skills` teach an agent how to write and call actions
-(`dotnet-server-actions`) and how to work on the library (`developing-the-library`). Copy
-`.claude/skills/dotnet-server-actions` into an app that uses the library to give its agents the same guide.
+- **Using the library:** the skill in `.claude/skills/dotnet-server-actions` teaches an agent how to
+  write and call actions. Copy that folder into an app that uses the library.
+- **Working on this repository:** `AGENTS.md`.
 
 ## License
 
