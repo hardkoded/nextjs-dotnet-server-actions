@@ -58,10 +58,11 @@ The idea of generating the client from the backend code comes from
 
 ## Getting started
 
-> The packages are not published yet. Until they are, reference the project in
-> `src/NextDotnet.ServerActions` and install the runtime from `packages/next-dotnet-actions`.
-
 ### Backend
+
+```bash
+dotnet add package NextDotnet.ServerActions
+```
 
 ```csharp
 using NextDotnet.ServerActions;
@@ -85,7 +86,7 @@ app.Run();
 ### Next.js
 
 ```bash
-npm install next-dotnet-actions
+npm install @hardkoded/next-dotnet-actions
 ```
 
 | Variable | |

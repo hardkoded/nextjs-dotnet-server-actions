@@ -1,8 +1,12 @@
 name: Publish
 
-# Publishes NextDotnet.ServerActions to nuget.org with trusted publishing: the job trades its
-# GitHub OIDC token for a short-lived API key, so no long-lived key is stored in the repository.
-# The trusted publishing policy on nuget.org must name this repository and this file (publish.yml).
+# Publishes the two halves at the same version, with trusted publishing: each job trades its GitHub
+# OIDC token for a short-lived credential, so no long-lived key is stored in the repository.
+#
+# - NextDotnet.ServerActions to nuget.org. The trusted publishing policy there must name this
+#   repository and this file (publish.yml).
+# - @hardkoded/next-dotnet-actions to npmjs.com. The package's trusted publisher there must name
+#   this repository and this file too.
 
 on:
   release:
@@ -51,3 +55,33 @@ jobs:
           user: ${{ secrets.NUGET_USER }} # the nuget.org profile name that owns the policy, not an email
 
       - run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # needed to get the OIDC token
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@latest
+
+      - run: npm ci
+
+      - name: Set the version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          INPUT: ${{ inputs.version }}
+        run: |
+          version="${INPUT:-${TAG#v}}"
+          if [ -n "$version" ]; then npm version "$version" --no-git-tag-version -w @hardkoded/next-dotnet-actions; fi
+
+      - run: npm test -w @hardkoded/next-dotnet-actions
+
+      - run: npm publish -w @hardkoded/next-dotnet-actions

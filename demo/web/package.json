@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "next": "^16.5.3",
-    "next-dotnet-actions": "*",
+    "@hardkoded/next-dotnet-actions": "*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

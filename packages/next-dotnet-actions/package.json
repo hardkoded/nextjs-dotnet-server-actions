@@ -1,11 +1,14 @@
 {
-  "name": "next-dotnet-actions",
+  "name": "@hardkoded/next-dotnet-actions",
   "version": "0.1.0",
   "description": "Runtime of NextDotnet.ServerActions: calls server actions written in .NET from Next.js.",
   "license": "MIT",
   "repository": "github:hardkoded/nextjs-dotnet-server-actions",
   "type": "module",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist"
   ],
@@ -21,6 +24,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
     "test": "tsc -p tsconfig.json && node --test"
   },
   "peerDependencies": {

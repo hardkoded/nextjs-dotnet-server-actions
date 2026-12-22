@@ -6,7 +6,7 @@
     "demo/web"
   ],
   "scripts": {
-    "build": "npm run build -w next-dotnet-actions",
-    "test": "npm test -w next-dotnet-actions"
+    "build": "npm run build -w @hardkoded/next-dotnet-actions",
+    "test": "npm test -w @hardkoded/next-dotnet-actions"
   }
 }

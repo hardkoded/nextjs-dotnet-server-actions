@@ -13,7 +13,7 @@ apps that use the library copy.
 | Path | What |
 | --- | --- |
 | `src/NextDotnet.ServerActions` | The NuGet package (net8.0 and net10.0). |
-| `packages/next-dotnet-actions` | The npm runtime the generated code imports. |
+| `packages/next-dotnet-actions` | The npm runtime the generated code imports, published as `@hardkoded/next-dotnet-actions`. |
 | `tests/NextDotnet.ServerActions.Tests` | xUnit tests against an in-memory server. |
 | `demo/api`, `demo/web` | ASP.NET Core backend and Next.js app that use both. |
 | `docs/protocol.md` | The contract between the two halves. |
@@ -64,4 +64,6 @@ Run the demo with two terminals: `dotnet run --project demo/api` (port 5000) and
 
 `.github/workflows/publish.yml` publishes the NuGet package with nuget.org trusted publishing when a
 GitHub release is published (the tag, without `v`, is the version) or when run by hand. It needs
-the `NUGET_USER` secret: the nuget.org profile name. The npm package is not published by CI.
+the `NUGET_USER` secret: the nuget.org profile name. The same workflow publishes
+`@hardkoded/next-dotnet-actions` to npm with npm trusted publishing, at the same version. Release
+both together: the generated code and the runtime must match.

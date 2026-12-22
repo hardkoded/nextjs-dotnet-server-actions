@@ -38,7 +38,7 @@ public sealed class ServerActionsOptions
     public string? TypeScriptOutputDirectory { get; set; }
 
     /// <summary>The module the generated code imports its runtime from.</summary>
-    public string RuntimeModule { get; set; } = "next-dotnet-actions";
+    public string RuntimeModule { get; set; } = "@hardkoded/next-dotnet-actions";
 
     /// <summary>The largest request body accepted, in bytes. Null keeps the server's limit.</summary>
     public long? MaxRequestBodySize { get; set; }
