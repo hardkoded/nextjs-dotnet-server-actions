@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/demo/" />
+  <Folder Name="/demo/api/">
+    <Project Path="demo/api/Demo.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/NextDotnet.ServerActions/NextDotnet.ServerActions.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NextDotnet.ServerActions.Tests/NextDotnet.ServerActions.Tests.csproj" />
+  </Folder>
+</Solution>

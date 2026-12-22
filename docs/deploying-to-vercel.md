@@ -1,0 +1,53 @@
+# Deploying the demo to Vercel
+
+The repository deploys as one Vercel project with two services, declared in `vercel.json`:
+
+| Service | What | Reachable from |
+| --- | --- | --- |
+| `web` | The Next.js app in `demo/web`. | The internet. |
+| `api` | The ASP.NET Core backend, as a container built from `demo/api/Dockerfile`. | The `web` service only. |
+
+Vercel has no .NET runtime, so the backend runs as a container. Services are private unless a
+rewrite exposes them, and only `web` has one. A service binding gives `web` the internal address of
+`api` in `DOTNET_ACTIONS_URL`, which is the variable the runtime already reads. So browsers reach
+the backend only through Server Actions.
+
+## Steps
+
+1. Import the repository in Vercel, with the repository root as the project root.
+2. Add one environment variable, for all environments:
+
+   | Variable | Value |
+   | --- | --- |
+   | `DOTNET_ACTIONS_SECRET` | A long random string. |
+
+   The Next.js server sends it with every action, and the demo backend reads the same variable as
+   its `SharedSecret`. The backend refuses every call without it outside Development.
+3. Deploy.
+
+## What to know
+
+- **The generated actions must be committed.** The `web` build has no .NET SDK, so it cannot
+  generate `demo/web/src/actions`. CI checks that they are up to date.
+- **The demo keeps its state in memory.** Containers stop when idle and can run as several
+  instances, so the todos reset. ASP.NET Core also creates its cookie encryption keys per instance,
+  so a sign-in can stop being valid. A real app needs a database and a
+  [persisted Data Protection key ring](https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview).
+- **The container listens on `$PORT`**, which the Dockerfile passes to Kestrel.
+- **The Docker build context is the repository root**, because the demo references the library as
+  a project. An app that uses the NuGet package can keep the Dockerfile and its context in the
+  backend folder.
+
+## Try the container locally
+
+```bash
+docker build -f demo/api/Dockerfile -t demo-api .
+```
+
+```bash
+docker run --rm -p 5000:5000 -e PORT=5000 -e DOTNET_ACTIONS_SECRET=dev-secret demo-api
+```
+
+```bash
+DOTNET_ACTIONS_SECRET=dev-secret npm run dev -w demo-web
+```

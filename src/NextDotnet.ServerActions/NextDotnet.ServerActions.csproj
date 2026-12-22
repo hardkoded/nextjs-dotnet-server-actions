@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>NextDotnet.ServerActions</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Next.js Server Actions implemented in .NET: write C# methods, call them from React as typed 'use server' functions.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>nextjs;react;server-actions;aspnetcore;typescript</PackageTags>
+    <RepositoryUrl>https://github.com/hardkoded/nextjs-dotnet-server-actions</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <InternalsVisibleTo Include="NextDotnet.ServerActions.Tests" />
+  </ItemGroup>
+
+</Project>

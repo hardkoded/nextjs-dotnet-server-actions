@@ -1,0 +1,87 @@
+name: Publish
+
+# Publishes the two halves at the same version, with trusted publishing: each job trades its GitHub
+# OIDC token for a short-lived credential, so no long-lived key is stored in the repository.
+#
+# - NextDotnet.ServerActions to nuget.org. The trusted publishing policy there must name this
+#   repository and this file (publish.yml).
+# - @hardkoded/nextjs-dotnet-server-actions to npmjs.com. The package's trusted publisher there must name
+#   this repository and this file too.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish (for example 0.1.0). Defaults to the version in the csproj.
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  nuget:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # needed to get the OIDC token
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Resolve the version
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          INPUT: ${{ inputs.version }}
+        run: |
+          version="${INPUT:-${TAG#v}}"
+          if [ -n "$version" ]; then echo "args=-p:Version=$version" >> "$GITHUB_OUTPUT"; fi
+
+      - run: dotnet test -c Release
+
+      - run: dotnet pack src/NextDotnet.ServerActions -c Release -o artifacts ${{ steps.version.outputs.args }}
+
+      - name: Get a short-lived NuGet API key
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }} # the nuget.org profile name that owns the policy, not an email
+
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # needed to get the OIDC token
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@latest
+
+      - run: npm ci
+
+      - name: Set the version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          INPUT: ${{ inputs.version }}
+        run: |
+          version="${INPUT:-${TAG#v}}"
+          if [ -n "$version" ]; then npm version "$version" --no-git-tag-version -w @hardkoded/nextjs-dotnet-server-actions; fi
+
+      - run: npm test -w @hardkoded/nextjs-dotnet-server-actions
+
+      - run: npm publish -w @hardkoded/nextjs-dotnet-server-actions
