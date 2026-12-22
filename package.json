@@ -1,0 +1,12 @@
+{
+  "name": "nextjs-dotnet-server-actions",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "demo/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w next-dotnet-actions",
+    "test": "npm test -w next-dotnet-actions"
+  }
+}

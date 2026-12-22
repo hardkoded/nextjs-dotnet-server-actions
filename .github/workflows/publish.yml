@@ -1,0 +1,53 @@
+name: Publish
+
+# Publishes NextDotnet.ServerActions to nuget.org with trusted publishing: the job trades its
+# GitHub OIDC token for a short-lived API key, so no long-lived key is stored in the repository.
+# The trusted publishing policy on nuget.org must name this repository and this file (publish.yml).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish (for example 0.1.0). Defaults to the version in the csproj.
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  nuget:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # needed to get the OIDC token
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Resolve the version
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          INPUT: ${{ inputs.version }}
+        run: |
+          version="${INPUT:-${TAG#v}}"
+          if [ -n "$version" ]; then echo "args=-p:Version=$version" >> "$GITHUB_OUTPUT"; fi
+
+      - run: dotnet test -c Release
+
+      - run: dotnet pack src/NextDotnet.ServerActions -c Release -o artifacts ${{ steps.version.outputs.args }}
+
+      - name: Get a short-lived NuGet API key
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }} # the nuget.org profile name that owns the policy, not an email
+
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

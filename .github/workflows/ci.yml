@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Test the .NET library
+        run: dotnet test -c Release
+
+      - name: Check that the generated actions of the demo are up to date
+        run: dotnet run --project demo/api -c Release -- generate-server-actions --check
+
+      - run: npm ci
+
+      - name: Test the npm runtime
+        run: npm test
+
+      - name: Build the demo
+        run: npm run build -w demo-web
