@@ -17,6 +17,7 @@ apps that use the library copy.
 | `tests/NextDotnet.ServerActions.Tests` | xUnit tests against an in-memory server. |
 | `demo/api`, `demo/web` | ASP.NET Core backend and Next.js app that use both. |
 | `docs/protocol.md` | The contract between the two halves. |
+| `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel; see `docs/deploying-to-vercel.md`. |
 
 Inside the library:
 

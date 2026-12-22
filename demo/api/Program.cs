@@ -18,8 +18,9 @@ builder.Services.AddServerActions(options =>
     // Written when the app starts in Development, so `dotnet watch` keeps the Next.js app in sync.
     options.TypeScriptOutputDirectory = "../web/src/actions";
 
-    // Required outside Development. The Next.js server sends it as DOTNET_ACTIONS_SECRET.
-    options.SharedSecret = builder.Configuration["ServerActions:SharedSecret"];
+    // Required outside Development. The Next.js server sends its DOTNET_ACTIONS_SECRET, so reading
+    // the same variable here lets one environment variable configure both sides of a deployment.
+    options.SharedSecret = builder.Configuration["ServerActions:SharedSecret"] ?? builder.Configuration["DOTNET_ACTIONS_SECRET"];
 });
 
 var app = builder.Build();

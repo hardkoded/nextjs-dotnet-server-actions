@@ -146,6 +146,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | `demo/api`, `demo/web` | A todo app: cookie sign-in, forms, optimistic updates. |
 | `tests` | Tests of the endpoint, the binder and the generator. |
 | `docs/protocol.md` | The wire protocol. |
+| `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel. |
 | `.claude/skills/dotnet-server-actions` | The skill for agents that use the library. |
 | `AGENTS.md` | The guide for agents that work on this repository. |
 
@@ -168,6 +169,11 @@ npm run dev -w demo-web
 ```
 
 Open http://localhost:3000.
+
+### Deploy
+
+`vercel.json` deploys the demo to Vercel as two services: the Next.js app, and the backend as a
+private container. See [docs/deploying-to-vercel.md](docs/deploying-to-vercel.md).
 
 ### Test
 
