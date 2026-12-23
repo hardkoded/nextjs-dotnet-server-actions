@@ -76,6 +76,9 @@ The [`dotnet-server-actions-deploy-vercel` skill](https://github.com/hardkoded/n
 
 ## Steps
 
+Use a project of its own for the app. If a Vercel project already builds another folder of the
+repository, such as a documentation site, deploying the app into it replaces that site.
+
 1. Import the repository in Vercel, with the repository root as the project root.
 2. Add one environment variable, for all environments:
 
@@ -85,6 +88,22 @@ The [`dotnet-server-actions-deploy-vercel` skill](https://github.com/hardkoded/n
 
    The Next.js server sends it with every action, and the backend reads the same variable as its `SharedSecret`. The backend refuses every call without it outside Development.
 3. Deploy.
+
+### From the command line
+
+To deploy without connecting the repository, use the Vercel CLI at the root of the repository:
+
+```bash
+npx vercel login
+npx vercel project create my-demo
+npx vercel link --project my-demo
+openssl rand -hex 32 | npx vercel env add DOTNET_ACTIONS_SECRET --environment production
+npx vercel deploy --prod
+```
+
+`link` can write a `.env.local` file: do not commit it. Unless you connect the
+repository to the project, it does not deploy on push: run the last command again to publish a new
+version.
 
 ## What to know
 
