@@ -28,7 +28,8 @@ Find these first, and use them in place of `web/`, `api/` and `Api.csproj` below
 - The folder and `.csproj` of the backend, its target framework (`net8.0`, `net10.0`, ...), and
   every `ProjectReference` in it.
 - The variables both halves need at run time, such as connection strings and API keys.
-- A name for the resources: 3 to 20 lowercase letters and numbers. It replaces `myapp` below.
+- A name for the resources: 3 to 20 lowercase letters and numbers, starting with a letter. It
+  replaces `myapp` below.
 
 If there is already a `Dockerfile`, a `.dockerignore` or `infra` folder (the app may deploy to
 Vercel too), edit what is there. Do not replace it.
@@ -62,7 +63,8 @@ Next to it, `.dockerignore`:
 - **The build only sees the folder you give it.** If the backend references projects outside its
   folder, or uses `Directory.Build.props`, `Directory.Packages.props`, `global.json` or
   `nuget.config` from a parent folder, build from the folder that holds all of them: put the
-  `Dockerfile` and `.dockerignore` there, and publish the backend by its path.
+  `Dockerfile` and `.dockerignore` there, and publish the backend by its path. If the Next.js app
+  builds from that folder too, follow "When the build needs a parent folder" below.
 
 ## 3. The Next.js app's `Dockerfile`
 
@@ -88,9 +90,10 @@ RUN npm run build
 FROM node:22-slim
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
-COPY --from=build /app/.next/standalone ./
-COPY --from=build /app/.next/static ./.next/static
-COPY --from=build /app/public ./public
+# Owned by node: Next.js writes its cache under .next at run time.
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
 USER node
 CMD ["node", "server.js"]
 ```
@@ -105,12 +108,59 @@ node_modules/
 ```
 
 - With pnpm, Yarn or Bun, copy its lockfile and install with it instead of `npm ci`.
-- In a monorepo (the lockfile is in a parent folder), build from the folder of the lockfile. The
-  standalone output then keeps the path to the app, so `server.js` and the two `COPY` targets move
-  under it. Set `outputFileTracingRoot` if Next.js picks another root.
+- In a monorepo (the lockfile is in a parent folder), follow "When the build needs a parent folder"
+  below.
 - `NEXT_PUBLIC_*` variables are read during the build, not at run time: pass them with `ARG` and
   `--build-arg`. If the build needs a committed `.env.production`, add `!.env.production` to
-  `.dockerignore`.
+  `.dockerignore`, or `!**/.env.production` if the build starts in a parent folder.
+
+### When the build needs a parent folder
+
+If either half needs files from a parent folder, build it from that folder. When both halves build
+from the same folder, they cannot both have a file named `Dockerfile` there: name them
+`Dockerfile.api` and `Dockerfile.web`, with one `.dockerignore` for both. Its patterns need `**/`,
+because without it they match only at the top of the folder, and `web/.env.local`, with its secret,
+would be uploaded and copied into the build:
+
+```
+**/bin
+**/obj
+**/node_modules
+**/.next
+**/.env*
+**/*.tsbuildinfo
+```
+
+For an npm workspace whose app is in `web/`, `Dockerfile.web` is:
+
+```dockerfile
+FROM node:22-slim AS build
+WORKDIR /app
+# Everything, because npm needs the package.json of every workspace.
+COPY . .
+RUN npm ci
+ENV NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1
+# If the app imports other workspaces that have their own build, run it first.
+RUN npm run build -w web
+
+FROM node:22-slim
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
+# The standalone output keeps the path of the app under the folder of the lockfile.
+COPY --from=build --chown=node:node /app/web/.next/standalone ./
+COPY --from=build --chown=node:node /app/web/.next/static ./web/.next/static
+COPY --from=build --chown=node:node /app/web/public ./web/public
+USER node
+CMD ["node", "web/server.js"]
+```
+
+- Delete the `public` line if there is no such folder.
+- If `server.js` is not at `.next/standalone/web/server.js`, Next.js picked another root: set
+  `outputFileTracingRoot` in `next.config.ts` to the folder of the lockfile.
+- Pass the file and the folder to every build, in steps 8 and 9:
+  `docker build -f Dockerfile.api -t myapp-api .` and `docker build -f Dockerfile.web -t myapp-web .`,
+  then `az acr build --registry $REGISTRY --image api:$TAG --file Dockerfile.api .` and the same for
+  `web`.
 
 ## 4. The Bicep files
 
@@ -330,7 +380,7 @@ With Docker running, build both images and run them together:
 docker build -t myapp-api api
 docker build -t myapp-web web
 docker network create myapp
-docker run -d --name myapp-api --network myapp -e DOTNET_ACTIONS_SECRET=dev-secret myapp-api
+docker run -d --name myapp-api --network myapp -e PORT=8080 -e DOTNET_ACTIONS_SECRET=dev-secret myapp-api
 docker run -d --name myapp-web --network myapp -p 3000:3000 \
   -e DOTNET_ACTIONS_URL=http://myapp-api:8080 -e DOTNET_ACTIONS_SECRET=dev-secret myapp-web
 ```
@@ -350,11 +400,20 @@ in Bash from the project root:
 ```bash
 az login                                                   # the user completes it in the browser
 az account show                                            # confirm the subscription with the user
+az group exists --name myapp
+```
+
+If it prints `true`, list what is in the group (`az resource list --resource-group myapp --output
+table`). Unless it is an earlier deployment of this app, use another name, or ask the user: the
+templates would update any resource that has the same name. Only then create the group and the
+registry:
+
+```bash
 az group create --name myapp --location eastus
 az provider register --namespace Microsoft.App --wait
 az provider register --namespace Microsoft.ContainerRegistry --wait
 az provider register --namespace Microsoft.OperationalInsights --wait
-REGISTRY=$(az deployment group create --resource-group myapp \
+REGISTRY=$(az deployment group create --resource-group myapp --name registry \
   --template-file infra/azure/registry.bicep \
   --query properties.outputs.registryName.value --output tsv)
 ```
@@ -363,19 +422,29 @@ Commit first, so the tag names what is deployed (an unchanged tag makes no new r
 and create the apps in one shell, so the variables stay set:
 
 ```bash
-REGISTRY=$(az acr list --resource-group myapp --query "[0].name" --output tsv)
+REGISTRY=$(az deployment group show --resource-group myapp --name registry \
+  --query properties.outputs.registryName.value --output tsv)
 TAG=$(git rev-parse --short HEAD)
 az acr build --registry $REGISTRY --image api:$TAG api
 az acr build --registry $REGISTRY --image web:$TAG web
-SECRET=$(openssl rand -hex 32)                             # first deployment only
+# Keep the secret of an earlier deployment, or make one for the first. If Azure cannot be read,
+# SECRET stays empty and the deployment is rejected, instead of changing the secret.
+SECRET=
+APP=$(az resource list --resource-group myapp --resource-type Microsoft.App/containerApps \
+  --query "[?name=='myapp-web'].name" --output tsv) &&
+if [ -n "$APP" ]; then
+  SECRET=$(az containerapp secret show --name myapp-web --resource-group myapp \
+    --secret-name dotnet-actions-secret --query value --output tsv)
+else
+  SECRET=$(openssl rand -hex 32)
+fi
 az deployment group create --resource-group myapp \
   --template-file infra/azure/apps.bicep \
   --parameters tag=$TAG sharedSecret=$SECRET \
   --query properties.outputs.webUrl.value --output tsv
 ```
 
-- Do not print the secret. For a later deployment, read the current one instead of making another:
-  `SECRET=$(az containerapp secret show --name myapp-web --resource-group myapp --secret-name dotnet-actions-secret --query value --output tsv)`.
+- Do not print the secret.
 - A changed secret reaches the running containers only after a new revision or a restart.
 - To delete everything: `az group delete --name myapp`. Ask before that too, and check first that
   the group holds nothing else.

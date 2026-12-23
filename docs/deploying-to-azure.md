@@ -36,7 +36,7 @@ You need the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli
 2. Create the registry:
 
    ```bash
-   REGISTRY=$(az deployment group create --resource-group nextdotnet \
+   REGISTRY=$(az deployment group create --resource-group nextdotnet --name registry \
      --template-file infra/azure/registry.bicep \
      --query properties.outputs.registryName.value --output tsv)
    ```
@@ -44,6 +44,8 @@ You need the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli
 3. Build both images in the registry. This needs no local Docker:
 
    ```bash
+   REGISTRY=$(az deployment group show --resource-group nextdotnet --name registry \
+     --query properties.outputs.registryName.value --output tsv)
    TAG=$(git rev-parse --short HEAD)
    az acr build --registry $REGISTRY --image api:$TAG demo/api
    az acr build --registry $REGISTRY --image web:$TAG demo/web
@@ -52,14 +54,24 @@ You need the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli
 4. Create the apps, and open the address this prints:
 
    ```bash
-   SECRET=$(openssl rand -hex 32)
+   # Keep the secret of an earlier deployment, or make one for the first. If Azure cannot be read,
+   # SECRET stays empty and the deployment is rejected, instead of changing the secret.
+   SECRET=
+   APP=$(az resource list --resource-group nextdotnet --resource-type Microsoft.App/containerApps \
+     --query "[?name=='nextdotnet-web'].name" --output tsv) &&
+   if [ -n "$APP" ]; then
+     SECRET=$(az containerapp secret show --name nextdotnet-web --resource-group nextdotnet \
+       --secret-name dotnet-actions-secret --query value --output tsv)
+   else
+     SECRET=$(openssl rand -hex 32)
+   fi
    az deployment group create --resource-group nextdotnet \
      --template-file infra/azure/apps.bicep \
      --parameters tag=$TAG sharedSecret=$SECRET \
      --query properties.outputs.webUrl.value --output tsv
    ```
 
-To deploy a new version, commit and repeat steps 3 and 4. Keep the value of `SECRET`: running revisions do not pick up a changed secret until you restart them or deploy a new tag.
+To deploy a new version, commit and repeat steps 3 and 4, which keep the secret of the first deployment. If you change it, running revisions do not pick up the new one until you restart them or deploy a new tag.
 
 To delete everything: `az group delete --name nextdotnet`.
 
@@ -78,7 +90,7 @@ To delete everything: `az group delete --name nextdotnet`.
 Copy `infra/azure` and the two Dockerfiles. Then:
 
 - In the `Dockerfile` of the backend, change the project and DLL names.
-- In `next.config.ts`, add `output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined`, which the `Dockerfile` of the Next.js app relies on. If the app has a `public` folder, also copy it into the last stage: `COPY --from=build /app/public ./public`.
+- In `next.config.ts`, add `output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined`, which the `Dockerfile` of the Next.js app relies on. If the app has a `public` folder, also copy it into the last stage: `COPY --from=build --chown=node:node /app/public ./public`.
 - In `apps.bicep`, set the size and the number of replicas.
 
 ## Try the containers locally
