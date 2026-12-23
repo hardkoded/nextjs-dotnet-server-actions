@@ -157,7 +157,7 @@ and `.vercelignore`), and do not overwrite a `.env` that is already there. Then,
 
 ```bash
 npm ci --prefix web
-npx vercel dev --local
+npx vercel@latest dev --local
 ```
 
 Open the app and run an action. If that is not possible, at least build the image:
@@ -169,16 +169,25 @@ Deploying needs the user's Vercel account and creates a public site. **Ask befor
 never log in or create a project on your own. Once the user agrees:
 
 ```bash
-npx vercel login                                        # the user completes it in the browser
-npx vercel link                                         # at the folder of vercel.json
-npx vercel env add DOTNET_ACTIONS_SECRET production     # a long random string
-npx vercel env add DOTNET_ACTIONS_SECRET preview
-npx vercel deploy                                       # a preview
-npx vercel deploy --prod                                # after the preview works
+npx vercel@latest login                          # the user completes it in the browser
+npx vercel@latest project ls                     # see below before you create or link one
+npx vercel@latest project create <name>          # skip if the app already has its project
+npx vercel@latest link --project <name>          # at the folder of vercel.json
+npx vercel@latest env add DOTNET_ACTIONS_SECRET --environment production    # a long random string
+npx vercel@latest env add DOTNET_ACTIONS_SECRET --environment preview
+npx vercel@latest deploy                         # a preview
+npx vercel@latest deploy --prod                  # after the preview works
 ```
 
+- Before you create or link a project, look for one that already deploys this repository:
+  `npx vercel@latest project inspect <name>` shows its Root Directory and Git repository. It may
+  build another folder, such as a documentation site, and deploying the app into it would replace
+  that site. Create a separate project instead. Ask the user if they use other teams (`--scope`).
 - Generate the secret with `openssl rand -hex 32`, and pass it on stdin so it does not end up in the
-  shell history or your output: `openssl rand -hex 32 | npx vercel env add DOTNET_ACTIONS_SECRET production`.
+  shell history or your output:
+  `openssl rand -hex 32 | npx vercel@latest env add DOTNET_ACTIONS_SECRET --environment production`.
+- `link` can write a `.env.local` file and add it to `.gitignore`. Check `git status` afterwards,
+  and never commit that file.
 - If the project already existed with another Framework Preset and only one half is built, set the
   preset to **Services** in the project's build settings.
 - To deploy on every push, connect the repository in Vercel, with the folder of `vercel.json` as the
@@ -188,8 +197,8 @@ npx vercel deploy --prod                                # after the preview work
 
 A deployment that is Ready proves only that both halves built. Open the deployment URL and use a
 page that runs an action, both one that reads and one that changes something. Then check the logs
-(`npx vercel logs <url>`): the backend logs `Mapped N server actions` when its container starts.
-A preview behind Deployment Protection answers plain `curl` with a sign-in page; use `npx vercel curl`
+(`npx vercel@latest logs <url>`): the backend logs `Mapped N server actions` when its container starts.
+A preview behind Deployment Protection answers plain `curl` with a sign-in page; use `npx vercel@latest curl`
 or ask the user to open it.
 
 | Symptom | Cause |
@@ -198,5 +207,6 @@ or ask the user to open it.
 | `INVALID_SECRET`, or every call refused | `DOTNET_ACTIONS_SECRET` is not set for this environment, or the backend does not read it. Redeploy after adding it. |
 | `INVALID_RESPONSE` with status 502 | The container does not listen on the port Vercel calls. See the `CMD` above, and check `PORT` in the project settings. |
 | `ACTION_NOT_FOUND` | The committed TypeScript is stale. See step 5. |
+| 404 on every page, and a build that takes about a second | Nothing was built. The build log says `Build output contains no "functions", "static", or "services" directory`, and may say `Downloading 0 deployment files`. Deploy from the folder of `vercel.json`, and check that the app's files are in it. |
 | Signed out at random, or data disappears | Step 6. |
 | The build of `web` fails in a page that calls an action | Bindings do not resolve during builds. Do not call actions from `generateStaticParams` or other build-time code. |
