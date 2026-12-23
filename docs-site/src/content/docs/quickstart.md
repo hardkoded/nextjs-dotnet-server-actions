@@ -5,6 +5,8 @@ description: Install NextDotnet.ServerActions and its npm runtime, write a C# ac
 
 You need an ASP.NET Core backend (.NET 8 or later) and a Next.js app (15 or later) with the App Router. The examples assume they sit next to each other, in `api/` and `web/`.
 
+A coding agent can do this setup for you, in a new or existing project: copy the [`dotnet-server-actions-init` skill](https://github.com/hardkoded/nextjs-dotnet-server-actions/tree/main/.claude/skills/dotnet-server-actions-init) folder into your project's `.claude/skills/`.
+
 ## 1. Install the backend package
 
 ```bash

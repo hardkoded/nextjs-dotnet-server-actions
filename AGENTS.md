@@ -6,7 +6,8 @@ server forwards calls to an ASP.NET Core backend.
 
 This file is about working on the library. How to *use* it (writing and calling actions, as the
 demo does) is the skill in `.claude/skills/dotnet-server-actions/SKILL.md`, which is also what
-apps that use the library copy.
+apps that use the library copy. `.claude/skills/dotnet-server-actions-init/SKILL.md` is the skill
+that sets the library up in such an app.
 
 ## Layout
 
@@ -70,6 +71,9 @@ regenerates `demo/web/src/actions`: do not commit what an unreleased generator w
 - **Verify in a browser**, with the demo running against this checkout, before calling a change to
   the request path done: sign in, add a todo with
   an empty title (validation), add one, toggle it, clear completed, sign out.
+- **Keep the setup skill true.** A change to the install or initialization steps (packages,
+  `Program.cs`, variables, the generate command) updates the setup skill, the README and the
+  quickstart.
 - **Keep the usage skill true.** A change to the public API or to the generated code updates
   `.claude/skills/dotnet-server-actions/SKILL.md`, the README and the guides in `docs-site/src/content/docs/`.
   A change to public members also regenerates the API reference with `npm run api --prefix docs-site`;
