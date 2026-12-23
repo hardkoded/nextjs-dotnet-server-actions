@@ -4,9 +4,11 @@ This repository is **NextDotnet.ServerActions**: Next.js Server Actions written 
 marked `[ServerAction]` is generated into a typed `'use server'` TypeScript function; the Next.js
 server forwards calls to an ASP.NET Core backend.
 
-This file is about working on the library. How to *use* it (writing and calling actions, as the
-demo does) is the skill in `.claude/skills/dotnet-server-actions/SKILL.md`, which is also what
-apps that use the library copy.
+This file is about working on the library. The skills in `.claude/skills` are about *using* it, and
+are what apps that use the library copy:
+
+- `dotnet-server-actions`: writing and calling actions, as the demo does.
+- `deploying-to-vercel`: deploying an app to Vercel.
 
 ## Layout
 
@@ -67,8 +69,10 @@ regenerates `demo/web/src/actions`: do not commit what an unreleased generator w
 - **Verify in a browser**, with the demo running against this checkout, before calling a change to
   the request path done: sign in, add a todo with
   an empty title (validation), add one, toggle it, clear completed, sign out.
-- **Keep the usage skill true.** A change to the public API or to the generated code updates
-  `.claude/skills/dotnet-server-actions/SKILL.md` and the README.
+- **Keep the usage skills true.** A change to the public API or to the generated code updates
+  `.claude/skills/dotnet-server-actions/SKILL.md` and the README. A change to how the demo is
+  deployed updates `.claude/skills/deploying-to-vercel/SKILL.md`. Skills are for users of the
+  library: what concerns this repository goes in this file.
 - Authorization belongs in the C# action, never only in the UI.
 - Warnings are errors in the library, and public members need XML docs.
 

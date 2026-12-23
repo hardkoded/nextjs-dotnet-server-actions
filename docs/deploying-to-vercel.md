@@ -12,6 +12,8 @@ rewrite exposes them, and only `web` has one. A service binding gives `web` the 
 `api` in `DOTNET_ACTIONS_URL`, which is the variable the runtime already reads. So browsers reach
 the backend only through Server Actions.
 
+To deploy an app of your own, use the `deploying-to-vercel` skill in `.claude/skills`.
+
 ## Steps
 
 1. Import the repository in Vercel, with the repository root as the project root.
