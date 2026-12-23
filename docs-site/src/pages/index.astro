@@ -19,7 +19,8 @@ const npmInstall = "npm install @hardkoded/nextjs-dotnet-server-actions";
 const description =
     "Write Next.js Server Actions in C#. A [ServerAction] method becomes a typed 'use server' function that React calls like any Server Action.";
 
-// demo/api/Actions/TodoActions.cs, the AddTodo action. Line breaks are only so each identifier fits the card.
+// The AddTodo action of demo/api/Actions/TodoActions.cs, without its notes field and success message, as in the README.
+// Line breaks are only so each identifier fits the card.
 const sampleHtml = [
     `[<span class="t">Authorize</span>]`,
     `<span class="k">public sealed class</span> <span class="t">TodoActions</span>(`,
@@ -30,7 +31,8 @@ const sampleHtml = [
     `        <span class="t">ActionState</span>&lt;<span class="t">Todo</span>&gt;? previous,`,
     `        [<span class="t">FormData</span>] <span class="t">AddTodoForm</span> form)`,
     `    {`,
-    `        <span class="k">var</span> todo = store.<span class="f">Add</span>(User, form.Title!.<span class="f">Trim</span>(), form.Priority);`,
+    `        <span class="k">var</span> todo = store.<span class="f">Add</span>(`,
+    `            User, form.Title!.<span class="f">Trim</span>(), form.Priority);`,
     `        context.<span class="f">RevalidatePath</span>(<span class="s">&quot;/&quot;</span>);`,
     `        <span class="k">return</span> <span class="t">ActionState</span>.<span class="f">Success</span>(todo);`,
     `    }`,
@@ -138,8 +140,7 @@ const sampleHtml = [
                             <button type="button" class="copy" data-copy={install} aria-live="polite">Copy</button>
                         </div>
                         <p class="install-note">
-                            The backend targets <code>net8.0</code> and <code>net10.0</code>.
-                            <a href="https://www.nuget.org/packages/NextDotnet.ServerActions">NextDotnet.ServerActions on NuGet</a>.
+                            The backend targets <code>net8.0</code> and <code>net10.0</code>. Get it from <a href="https://www.nuget.org/packages/NextDotnet.ServerActions">NuGet</a>.
                         </p>
                     </div>
 
@@ -171,8 +172,8 @@ const sampleHtml = [
                     </div>
                     <div class="band-item">
                         <p class="band-kicker">npm</p>
-                        <h2>@hardkoded/nextjs-dotnet-server-actions</h2>
-                        <p>The runtime the generated code imports</p>
+                        <h2>Next.js runtime</h2>
+                        <p>@hardkoded/nextjs-dotnet-server-actions</p>
                     </div>
                     <div class="band-item">
                         <p class="band-kicker">Targets</p>
@@ -238,7 +239,7 @@ const sampleHtml = [
                                 <code>RevalidatePath</code>, <code>UpdateTag</code>, <code>Refresh</code>, and <code>Redirect</code> on <code>ServerActionContext</code>. Cookies the action sets, a sign-in included, reach the browser.
                             </p>
                             <a class="more" href={href("effects/")}>
-                                Cache, redirects and cookies
+                                Cache and redirects
                                 <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
                             </a>
                         </li>

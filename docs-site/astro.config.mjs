@@ -43,7 +43,8 @@ export default defineConfig({
             },
             social: [{ icon: "github", label: "GitHub", href: repo }],
             editLink: {
-                baseUrl: `${repo}/edit/main/docs-site/src/content/docs/`,
+                // Starlight appends the path from docs-site (src/content/docs/...).
+                baseUrl: `${repo}/edit/main/docs-site/`,
             },
             credits: false,
             components: {
