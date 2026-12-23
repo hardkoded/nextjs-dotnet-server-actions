@@ -157,7 +157,7 @@ and `.vercelignore`), and do not overwrite a `.env` that is already there. Then,
 
 ```bash
 npm ci --prefix web
-npx vercel@latest dev --local
+npx vercel dev --local
 ```
 
 Open the app and run an action. If that is not possible, at least build the image:
@@ -169,23 +169,23 @@ Deploying needs the user's Vercel account and creates a public site. **Ask befor
 never log in or create a project on your own. Once the user agrees:
 
 ```bash
-npx vercel@latest login                          # the user completes it in the browser
-npx vercel@latest project ls                     # see below before you create or link one
-npx vercel@latest project create <name>          # skip if the app already has its project
-npx vercel@latest link --project <name>          # at the folder of vercel.json
-npx vercel@latest env add DOTNET_ACTIONS_SECRET --environment production    # a long random string
-npx vercel@latest env add DOTNET_ACTIONS_SECRET --environment preview
-npx vercel@latest deploy                         # a preview
-npx vercel@latest deploy --prod                  # after the preview works
+npx vercel login                          # the user completes it in the browser
+npx vercel project ls                     # see below before you create or link one
+npx vercel project create <name>          # skip if the app already has its project
+npx vercel link --project <name>          # at the folder of vercel.json
+npx vercel env add DOTNET_ACTIONS_SECRET --environment production    # a long random string
+npx vercel env add DOTNET_ACTIONS_SECRET --environment preview
+npx vercel deploy                         # a preview
+npx vercel deploy --prod                  # after the preview works
 ```
 
 - Before you create or link a project, look for one that already deploys this repository:
-  `npx vercel@latest project inspect <name>` shows its Root Directory and Git repository. It may
+  `npx vercel project inspect <name>` shows its Root Directory and Git repository. It may
   build another folder, such as a documentation site, and deploying the app into it would replace
   that site. Create a separate project instead. Ask the user if they use other teams (`--scope`).
 - Generate the secret with `openssl rand -hex 32`, and pass it on stdin so it does not end up in the
   shell history or your output:
-  `openssl rand -hex 32 | npx vercel@latest env add DOTNET_ACTIONS_SECRET --environment production`.
+  `openssl rand -hex 32 | npx vercel env add DOTNET_ACTIONS_SECRET --environment production`.
 - `link` can write a `.env.local` file and add it to `.gitignore`. Check `git status` afterwards,
   and never commit that file.
 - If the project already existed with another Framework Preset and only one half is built, set the
@@ -197,8 +197,8 @@ npx vercel@latest deploy --prod                  # after the preview works
 
 A deployment that is Ready proves only that both halves built. Open the deployment URL and use a
 page that runs an action, both one that reads and one that changes something. Then check the logs
-(`npx vercel@latest logs <url>`): the backend logs `Mapped N server actions` when its container starts.
-A preview behind Deployment Protection answers plain `curl` with a sign-in page; use `npx vercel@latest curl`
+(`npx vercel logs <url>`): the backend logs `Mapped N server actions` when its container starts.
+A preview behind Deployment Protection answers plain `curl` with a sign-in page; use `npx vercel curl`
 or ask the user to open it.
 
 | Symptom | Cause |

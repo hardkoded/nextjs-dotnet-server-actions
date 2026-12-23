@@ -54,11 +54,11 @@ repository, such as a documentation site, deploying the app into it replaces tha
 To deploy without connecting the repository, use the Vercel CLI at the root of the repository:
 
 ```bash
-npx vercel@latest login
-npx vercel@latest project create my-demo
-npx vercel@latest link --project my-demo
-openssl rand -hex 32 | npx vercel@latest env add DOTNET_ACTIONS_SECRET --environment production
-npx vercel@latest deploy --prod
+npx vercel login
+npx vercel project create my-demo
+npx vercel link --project my-demo
+openssl rand -hex 32 | npx vercel env add DOTNET_ACTIONS_SECRET --environment production
+npx vercel deploy --prod
 ```
 
 `link` can write a `.env.local` file: do not commit it. Unless you connect the
