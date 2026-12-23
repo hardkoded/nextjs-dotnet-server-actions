@@ -151,6 +151,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | `docs/protocol.md` | The wire protocol. |
 | `docs-site` | The documentation site. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel. |
+| `infra/azure`, `demo/web/Dockerfile` | Deployment of the demo to Azure. |
 | `.claude/skills/` | The skills for agents that use the library. |
 | `AGENTS.md` | The guide for agents that work on this repository. |
 
@@ -176,6 +177,9 @@ Open http://localhost:3000.
 private container. See [docs/deploying-to-vercel.md](docs/deploying-to-vercel.md). To deploy your own
 app with a coding agent, use the
 [`dotnet-server-actions-deploy-vercel`](.claude/skills/dotnet-server-actions-deploy-vercel/SKILL.md) skill.
+
+`infra/azure` deploys the demo to Azure Container Apps, with the backend on internal ingress. See
+[docs/deploying-to-azure.md](docs/deploying-to-azure.md).
 
 ### Test
 
