@@ -35,6 +35,10 @@ The [demo](https://github.com/hardkoded/nextjs-dotnet-server-actions/tree/main/d
 
 Vercel has no .NET runtime, so the backend runs as a container. Services are private unless a rewrite exposes them, and only `web` has one. The service binding gives `web` the internal address of `api` in `DOTNET_ACTIONS_URL`, which is the variable the runtime already reads. So browsers reach the backend only through Server Actions.
 
+## With a coding agent
+
+The [`dotnet-server-actions-deploy-vercel` skill](https://github.com/hardkoded/nextjs-dotnet-server-actions/tree/main/.claude/skills/dotnet-server-actions-deploy-vercel) teaches an agent to deploy your own app this way: it writes `vercel.json` and the `Dockerfile` for your folders, sets up the secret, and checks a call end to end. Copy the `.claude/skills/dotnet-server-actions-deploy-vercel` folder into your app.
+
 ## Steps
 
 1. Import the repository in Vercel, with the repository root as the project root.
@@ -50,7 +54,7 @@ Vercel has no .NET runtime, so the backend runs as a container. Services are pri
 ## What to know
 
 - **The generated actions must be committed.** The `web` build has no .NET SDK, so it cannot generate them. Check them in CI with `generate-server-actions --check`.
-- **The container listens on `$PORT`.** Pass it to Kestrel in the `Dockerfile`.
+- **The container listens on `$PORT`, or on 80**, where Vercel sends requests. Pass it to Kestrel in the `Dockerfile`.
 - **Containers stop when idle and can run as several instances.** Keep state in a database, not in memory. ASP.NET Core creates its cookie encryption keys per instance, so a sign-in can stop being valid: use a [persisted Data Protection key ring](https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview).
 - **Each service builds from its own folder.** The demo uses the published NuGet and npm packages, so neither service needs the rest of the repository.
 
