@@ -1,0 +1,51 @@
+:root {
+    --sl-font: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --sl-font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    /* Fuchsia accent, distinct from the other Hardkoded docs (teal, violet, amber, blue, rose, lime).
+       The marketing page (src/styles/landing.css) uses a lighter step of this fuchsia as --ai-accent
+       and #c026d3 as --ai-accent-deep. It does not use the blue in logo.png. */
+    --sl-color-accent-low: #3b0f45;
+    --sl-color-accent: #d946ef;
+    --sl-color-accent-high: #fae8ff;
+    --sl-content-width: 48rem;
+}
+
+:root[data-theme="light"] {
+    --sl-color-accent-low: #fae8ff;
+    --sl-color-accent: #a21caf;
+    --sl-color-accent-high: #4a044e;
+    --sl-color-gray-6: #f8f2f8;
+    --sl-color-gray-7: #fdf9fd;
+    --sl-color-black: #ffffff;
+}
+
+/* The current sidebar item uses the fuchsia accent. Dark ink keeps the label readable on the bright fill. */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+    background-color: #e879f9;
+    color: #2a0630;
+}
+
+:root[data-theme="light"] .sidebar-content a[aria-current="page"],
+:root[data-theme="light"] .sidebar-content a[aria-current="page"]:hover,
+:root[data-theme="light"] .sidebar-content a[aria-current="page"]:focus {
+    background-color: #a21caf;
+    color: #fdf4ff;
+}
+
+.site-title img {
+    border-radius: 0.45rem;
+    height: 1.85rem;
+    width: auto;
+}
+
+.sl-markdown-content a {
+    text-underline-offset: 0.15em;
+}
+
+.site-disclaimer {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    margin: 0.75rem 0 0;
+}

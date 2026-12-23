@@ -2,6 +2,8 @@
 
 [Next.js Server Actions](https://nextjs.org/docs/app/guides/server-actions), written in C#.
 
+Documentation: https://www.hardkoded.com/nextjs-dotnet-server-actions/
+
 Mark a method with `[ServerAction]` and call it from React as a typed async function: in a
 `<form action>`, with `useActionState`, from an event handler, or from a server component.
 
@@ -147,6 +149,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | `demo/api`, `demo/web` | A todo app that uses the published packages: cookie sign-in, forms, optimistic updates. |
 | `tests` | Tests of the endpoint, the binder and the generator. |
 | `docs/protocol.md` | The wire protocol. |
+| `docs-site` | The documentation site. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel. |
 | `.claude/skills/dotnet-server-actions` | The skill for agents that use the library. |
 | `AGENTS.md` | The guide for agents that work on this repository. |

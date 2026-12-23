@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/nextjs-dotnet-server-actions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nextjs-dotnet-server-actions/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nextjs-dotnet-server-actions/pagefind/:path*",
+      "destination": "/pagefind/:path*"
+    },
+    {
+      "source": "/nextjs-dotnet-server-actions/:path((?!.*\\.(?:css|js|mjs|map|png|jpg|jpeg|gif|svg|webp|avif|ico|woff|woff2|ttf|otf|eot|json|txt|xml|html|webmanifest|wasm)$).+)",
+      "destination": "/:path/index.html"
+    },
+    {
+      "source": "/nextjs-dotnet-server-actions/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+---
+import "@fontsource-variable/figtree/wght.css";
+import "@fontsource/dm-mono/latin-400.css";
+import "@fontsource/dm-mono/latin-500.css";
+import logo from "../assets/logo.png";
+import { siteOrigin } from "../../site.mjs";
+import "../styles/landing.css";
+import Analytics from "@vercel/analytics/astro";
+
+const base = import.meta.env.BASE_URL;
+const href = (path: string) => `${base}${path.replace(/^\//, "")}`;
+const canonical = new URL(base, siteOrigin).href;
+const repo = "https://github.com/hardkoded/nextjs-dotnet-server-actions";
+const sponsor = "https://github.com/sponsors/hardkoded";
+const sampleUrl = `${repo}/blob/main/demo/api/Actions/TodoActions.cs`;
+const install = "dotnet add package NextDotnet.ServerActions";
+const npmInstall = "npm install @hardkoded/nextjs-dotnet-server-actions";
+
+const description =
+    "Write Next.js Server Actions in C#. A [ServerAction] method becomes a typed 'use server' function that React calls like any Server Action.";
+
+// The AddTodo action of demo/api/Actions/TodoActions.cs, without its notes field and success message, as in the README.
+// Line breaks are only so each identifier fits the card.
+const sampleHtml = [
+    `[<span class="t">Authorize</span>]`,
+    `<span class="k">public sealed class</span> <span class="t">TodoActions</span>(`,
+    `    <span class="t">TodoStore</span> store, <span class="t">ServerActionContext</span> context)`,
+    `{`,
+    `    [<span class="t">ServerAction</span>]`,
+    `    <span class="k">public</span> <span class="t">ActionState</span>&lt;<span class="t">Todo</span>&gt; <span class="f">AddTodo</span>(`,
+    `        <span class="t">ActionState</span>&lt;<span class="t">Todo</span>&gt;? previous,`,
+    `        [<span class="t">FormData</span>] <span class="t">AddTodoForm</span> form)`,
+    `    {`,
+    `        <span class="k">var</span> todo = store.<span class="f">Add</span>(`,
+    `            User, form.Title!.<span class="f">Trim</span>(), form.Priority);`,
+    `        context.<span class="f">RevalidatePath</span>(<span class="s">&quot;/&quot;</span>);`,
+    `        <span class="k">return</span> <span class="t">ActionState</span>.<span class="f">Success</span>(todo);`,
+    `    }`,
+    `}`,
+].join("\n");
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Next.js Server Actions for .NET</title>
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#110812" />
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" href={href("favicon.png")} />
+        <meta property="og:title" content="Next.js Server Actions for .NET" />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <Analytics />
+    </head>
+    <body>
+        <a class="skip" href="#content">Skip to content</a>
+        <header class="nav">
+            <div class="wrap nav-inner">
+                <div class="nav-start">
+                    <a class="brand" href={base}>
+                        <img src={logo.src} width={logo.width} height={logo.height} alt="" />
+                        <span>Server Actions <span class="brand-mark">for .NET</span></span>
+                    </a>
+                    <a class="nav-docs" href={href("docs/")}>Docs</a>
+                </div>
+                <div class="nav-links">
+                    <a class="icon-button" href={repo} aria-label="Next.js Server Actions for .NET on GitHub">
+                        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+                        </svg>
+                    </a>
+                    <a class="button button-ghost" href={sponsor}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20s-7-4.4-7-9.1C5 8 6.8 6.2 9.2 6.2c1.3 0 2.4.6 2.8 1.6.4-1 1.5-1.6 2.8-1.6C17.2 6.2 19 8 19 10.9 19 15.6 12 20 12 20Z"></path>
+                        </svg>
+                        Sponsor
+                    </a>
+                </div>
+                <a class="button button-primary nav-cta" href={href("quickstart/")}>
+                    Get started
+                    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 8h10M9 4l4 4-4 4"></path>
+                    </svg>
+                </a>
+            </div>
+        </header>
+
+        <main id="content">
+            <section class="hero" aria-labelledby="hero-title">
+                <svg class="hero-art" viewBox="0 0 1400 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M0 168h84l28 28h48"></path>
+                        <path d="M0 592h72l40-40h52"></path>
+                        <path d="M1224 112h72l44 44h60"></path>
+                        <path d="M1216 668h80l32-32h72"></path>
+                    </g>
+                    <g fill="none" stroke="currentColor" stroke-width="1.25">
+                        <circle cx="0" cy="168" r="5"></circle>
+                        <circle cx="160" cy="196" r="5"></circle>
+                        <circle cx="0" cy="592" r="5"></circle>
+                        <circle cx="164" cy="552" r="5"></circle>
+                        <circle cx="1224" cy="112" r="5"></circle>
+                        <circle cx="1400" cy="156" r="5"></circle>
+                        <circle cx="1216" cy="668" r="5"></circle>
+                        <circle cx="1400" cy="636" r="5"></circle>
+                    </g>
+                </svg>
+                <div class="wrap hero-grid">
+                    <div>
+                        <p class="eyebrow">Next.js Server Actions for .NET</p>
+                        <h1 id="hero-title">Server Actions,<br />written in C#.</h1>
+                        <p class="lede">
+                            Mark a method with <code>[ServerAction]</code> and call it from React as a typed async function:
+                            in a <code>&lt;form action&gt;</code>, with <code>useActionState</code>, from an event handler,
+                            or from a server component. ASP.NET Core does the work. Next.js does the rest.
+                        </p>
+                        <p class="fineprint">
+                            An independent open source project. Not affiliated with Vercel or the Next.js project.
+                        </p>
+                        <div class="hero-actions">
+                            <a class="button button-primary" href={href("quickstart/")}>
+                                Get started
+                                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 8h10M9 4l4 4-4 4"></path>
+                                </svg>
+                            </a>
+                            <a class="button button-ghost" href={repo}>
+                                <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                                    <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path>
+                                </svg>
+                                Star on GitHub
+                            </a>
+                        </div>
+                        <div class="install">
+                            <span class="prompt" aria-hidden="true">$</span>
+                            <code>{install}</code>
+                            <button type="button" class="copy" data-copy={install} aria-live="polite">Copy</button>
+                        </div>
+                        <p class="install-note">
+                            The backend targets <code>net8.0</code> and <code>net10.0</code>. Get it from <a href="https://www.nuget.org/packages/NextDotnet.ServerActions">NuGet</a>.
+                        </p>
+                    </div>
+
+                    <figure class="code-card">
+                        <figcaption class="code-bar">
+                            <span class="code-file">
+                                <span class="lang-badge">C#</span>
+                                TodoActions.cs
+                            </span>
+                            <span class="code-status">
+                                <span class="live-dot" aria-hidden="true"></span>
+                                <a href={sampleUrl}>Example source</a>
+                            </span>
+                        </figcaption>
+                        <pre><code set:html={sampleHtml} /></pre>
+                        <div class="code-foot">
+                            <span>Generates addTodo(previous, form) in todo.ts</span>
+                        </div>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="band" aria-label="Project facts">
+                <div class="wrap band-grid">
+                    <div class="band-item">
+                        <p class="band-kicker">NuGet</p>
+                        <h2>NextDotnet.ServerActions</h2>
+                        <p>Endpoint and TypeScript generator</p>
+                    </div>
+                    <div class="band-item">
+                        <p class="band-kicker">npm</p>
+                        <h2>Next.js runtime</h2>
+                        <p>@hardkoded/nextjs-dotnet-server-actions</p>
+                    </div>
+                    <div class="band-item">
+                        <p class="band-kicker">Targets</p>
+                        <h2>net8.0, net10.0</h2>
+                        <p>and Next.js 15 or later</p>
+                    </div>
+                    <div class="band-item">
+                        <p class="band-kicker">License</p>
+                        <h2>MIT</h2>
+                        <p>Free for commercial use</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="features-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <p class="eyebrow">Why this library</p>
+                        <h2 id="features-title">Real Server Actions, with the backend you already have.</h2>
+                    </div>
+                    <ul class="features">
+                        <li class="feature">
+                            <span class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M8 4H5v15h14V8l-4-4H8z"></path>
+                                    <path d="M15 4v4h4M8 13h8M8 16h5"></path>
+                                </svg>
+                            </span>
+                            <h3>Typed functions, generated</h3>
+                            <p>
+                                Each <code>[ServerAction]</code> method becomes a <code>'use server'</code> function with typed parameters, and your records and enums land in <code>types.ts</code>. <code>--check</code> catches stale files in CI.
+                            </p>
+                            <a class="more" href={href("typescript/")}>
+                                Generated TypeScript
+                                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                            </a>
+                        </li>
+                        <li class="feature">
+                            <span class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 6h16M4 12h10M4 18h7"></path>
+                                    <path d="M16 15l2 2 4-4"></path>
+                                </svg>
+                            </span>
+                            <h3>Forms and useActionState</h3>
+                            <p>
+                                <code>[FormData]</code> binds a form to a class. DataAnnotations run first, and <code>ActionState&lt;T&gt;</code> brings field errors back, ready for <code>useActionState</code>.
+                            </p>
+                            <a class="more" href={href("forms/")}>
+                                Forms
+                                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                            </a>
+                        </li>
+                        <li class="feature">
+                            <span class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"></path>
+                                    <path d="M18 3v4h-4M6 21v-4h4"></path>
+                                </svg>
+                            </span>
+                            <h3>Next.js from C#</h3>
+                            <p>
+                                <code>RevalidatePath</code>, <code>UpdateTag</code>, <code>Refresh</code>, and <code>Redirect</code> on <code>ServerActionContext</code>. Cookies the action sets, a sign-in included, reach the browser.
+                            </p>
+                            <a class="more" href={href("effects/")}>
+                                Cache and redirects
+                                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                            </a>
+                        </li>
+                        <li class="feature">
+                            <span class="feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"></path>
+                                    <path d="M9 12l2 2 4-4"></path>
+                                </svg>
+                            </span>
+                            <h3>Authorize in C#</h3>
+                            <p>
+                                <code>[Authorize]</code> and <code>context.User</code> work as in any ASP.NET Core app, with the browser's cookies forwarded. A shared secret keeps the endpoint for the Next.js server only.
+                            </p>
+                            <a class="more" href={href("security/")}>
+                                Security
+                                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section steps-section" aria-labelledby="steps-title">
+                <div class="wrap steps-layout">
+                    <div class="steps-copy">
+                        <p class="eyebrow">Get started</p>
+                        <h2 id="steps-title">From a C# method to a React form, in three steps.</h2>
+                        <p class="lede">
+                            Add the package to the backend, mark a method, then import the generated function in Next.js. Each step links to the page that has the rest.
+                        </p>
+                        <a class="button button-primary" href={href("quickstart/")}>
+                            Read the quickstart
+                            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 8h10M9 4l4 4-4 4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    <ol class="steps">
+                        <li class="step">
+                            <span class="step-index" aria-hidden="true"></span>
+                            <div>
+                                <h3>Map the endpoint</h3>
+                                <p><code>AddServerActions</code> registers the actions and <code>MapServerActions</code> maps the endpoint. In Development it writes the TypeScript into your Next.js app.</p>
+                                <pre class="chip"><code>app.MapServerActions();</code></pre>
+                                <a class="more" href={href("quickstart/")}>
+                                    Quickstart
+                                    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                                </a>
+                            </div>
+                        </li>
+                        <li class="step">
+                            <span class="step-index" aria-hidden="true"></span>
+                            <div>
+                                <h3>Mark a method</h3>
+                                <p>Add <code>[ServerAction]</code> to a public method. Services and <code>ServerActionContext</code> are injected. The rest are the parameters React sends.</p>
+                                <pre class="chip"><code>[ServerAction]
+public Todo SetTodoDone(Guid id, bool done)</code></pre>
+                                <a class="more" href={href("writing-actions/")}>
+                                    Writing actions
+                                    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                                </a>
+                            </div>
+                        </li>
+                        <li class="step">
+                            <span class="step-index" aria-hidden="true"></span>
+                            <div>
+                                <h3>Call it from React</h3>
+                                <p>Install the runtime, then import the generated function. Use it in a form, with <code>useActionState</code>, or in a transition.</p>
+                                <pre class="chip"><code>{npmInstall}</code></pre>
+                                <a class="more" href={href("calling-from-react/")}>
+                                    Calling from React
+                                    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                                </a>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="wrap">
+                <p><strong>Next.js Server Actions for .NET</strong></p>
+                <p>
+                    An open source project by <a href="https://www.hardkoded.com/">Hardkoded</a>.
+                    Not affiliated with Vercel or the Next.js project.
+                    <a href={`${repo}/blob/main/LICENSE`}>MIT</a>.
+                </p>
+                <nav class="footer-links" aria-label="Footer">
+                    <a href={href("docs/")}>Docs</a>
+                    <a href={href("quickstart/")}>Quickstart</a>
+                    <a href={href("forms/")}>Forms</a>
+                    <a href={href("effects/")}>Cache and redirects</a>
+                    <a href={href("security/")}>Security</a>
+                    <a href={href("api/")}>API</a>
+                    <a href={repo}>GitHub</a>
+                </nav>
+            </div>
+        </footer>
+        <script>
+            import "../scripts/landing-copy.js";
+        </script>
+    </body>
+</html>

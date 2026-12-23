@@ -17,6 +17,7 @@ apps that use the library copy.
 | `tests/NextDotnet.ServerActions.Tests` | xUnit tests against an in-memory server. |
 | `demo/api`, `demo/web` | ASP.NET Core backend and Next.js app that use the published packages, as an app would. Not in the solution or the npm workspace. |
 | `docs/protocol.md` | The contract between the two halves. |
+| `docs-site` | The documentation site (Astro Starlight), published at https://www.hardkoded.com/nextjs-dotnet-server-actions/. See `docs-site/README.md`. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel; see `docs/deploying-to-vercel.md`. |
 
 Inside the library:
@@ -38,6 +39,8 @@ npm install && npm test                                         # builds the run
 dotnet run --project demo/api -- generate-server-actions        # regenerate demo/web/src/actions
 dotnet run --project demo/api -- generate-server-actions --check
 npm ci --prefix demo/web && npm run build --prefix demo/web     # typechecks and builds the demo
+npm ci --prefix docs-site && npm run build --prefix docs-site   # builds the docs site
+npm run api --prefix docs-site                                  # regenerates the API reference (needs the .NET 10 SDK)
 ```
 
 Run the demo with two terminals: `dotnet run --project demo/api` (port 5000) and
@@ -68,7 +71,9 @@ regenerates `demo/web/src/actions`: do not commit what an unreleased generator w
   the request path done: sign in, add a todo with
   an empty title (validation), add one, toggle it, clear completed, sign out.
 - **Keep the usage skill true.** A change to the public API or to the generated code updates
-  `.claude/skills/dotnet-server-actions/SKILL.md` and the README.
+  `.claude/skills/dotnet-server-actions/SKILL.md`, the README and the guides in `docs-site/src/content/docs/`.
+  A change to public members also regenerates the API reference with `npm run api --prefix docs-site`;
+  the Docs workflow fails when it is stale. A change to the protocol updates `docs-site/src/content/docs/protocol.md` too.
 - Authorization belongs in the C# action, never only in the UI.
 - Warnings are errors in the library, and public members need XML docs.
 
