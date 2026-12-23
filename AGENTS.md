@@ -19,6 +19,7 @@ that sets the library up in such an app, and
 | `tests/NextDotnet.ServerActions.Tests` | xUnit tests against an in-memory server. |
 | `demo/api`, `demo/web` | ASP.NET Core backend and Next.js app that use the published packages, as an app would. Not in the solution or the npm workspace. |
 | `docs/protocol.md` | The contract between the two halves. |
+| `benchmarks` | Node, Go (Morph) and .NET behind Next.js; see `benchmarks/README.md`. It builds against this checkout, and CI runs `benchmarks/run.sh --check`. |
 | `docs-site` | The documentation site (Astro Starlight), published at https://www.hardkoded.com/nextjs-dotnet-server-actions/. See `docs-site/README.md`. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel; see `docs/deploying-to-vercel.md`. |
 
@@ -43,6 +44,8 @@ dotnet run --project demo/api -- generate-server-actions --check
 npm ci --prefix demo/web && npm run build --prefix demo/web     # typechecks and builds the demo
 npm ci --prefix docs-site && npm run build --prefix docs-site   # builds the docs site
 npm run api --prefix docs-site                                  # regenerates the API reference (needs the .NET 10 SDK)
+benchmarks/run.sh --check                                       # all implementations answer the same (needs Docker)
+node benchmarks/report.mjs                                      # regenerates the Benchmarks page from the saved results
 ```
 
 Run the demo with two terminals: `dotnet run --project demo/api` (port 5000) and
@@ -67,6 +70,8 @@ regenerates `demo/web/src/actions`: do not commit what an unreleased generator w
 - **`dotnet test`, `npm test` and `npm run build --prefix demo/web` must pass.**
 - **The two halves change together.** A change to the request, the response or the effects touches
   `ServerActionEndpoint.cs`, `packages/nextjs-dotnet-server-actions/src`, `docs/protocol.md` and the tests of both.
+- **Never edit `docs-site/src/content/docs/benchmarks.md`.** `benchmarks/report.mjs` writes it. Timings
+  come from a quiet machine with at least six CPUs, never from CI.
 - **Add a test for every behaviour**: `ServerActionsTests.cs` for the backend and the generator,
   `test/wire.test.js` for the runtime.
 - **Verify in a browser**, with the demo running against this checkout, before calling a change to

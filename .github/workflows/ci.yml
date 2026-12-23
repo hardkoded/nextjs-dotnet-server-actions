@@ -60,3 +60,19 @@ jobs:
 
       - run: npm run build
         working-directory: demo/web
+
+  benchmarks:
+    name: benchmarks (same responses)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Shared runners are too noisy for timings, so this only compares the responses.
+      - name: Check that all implementations return the same responses
+        run: benchmarks/run.sh --check
+
+      - name: Check that the Benchmarks page matches the saved results
+        run: |
+          node benchmarks/report.mjs
+          git diff --exit-code -- docs-site

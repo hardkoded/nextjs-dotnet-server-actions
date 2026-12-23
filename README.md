@@ -153,6 +153,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | `tests` | Tests of the endpoint, the binder and the generator. |
 | `docs/protocol.md` | The wire protocol. |
 | `docs-site` | The documentation site. |
+| `benchmarks` | Node, Go and .NET behind Next.js, running the same work. [Results](https://www.hardkoded.com/nextjs-dotnet-server-actions/benchmarks/), [method](benchmarks/README.md). |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel. |
 | `.claude/skills/` | The skills for agents that set up and use the library. |
 | `AGENTS.md` | The guide for agents that work on this repository. |

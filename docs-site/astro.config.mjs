@@ -67,6 +67,7 @@ export default defineConfig({
                         { label: "Configuration", slug: "configuration" },
                         { label: "Deploying to Vercel", slug: "deploying-to-vercel" },
                         { label: "Troubleshooting", slug: "troubleshooting" },
+                        { label: "Benchmarks", slug: "benchmarks" },
                     ],
                 },
                 {
