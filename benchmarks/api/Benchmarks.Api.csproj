@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- This checkout by default, so that a run also catches regressions. -p:PublishedVersion=x.y.z
+       measures the package on nuget.org. -->
+  <ItemGroup Condition="'$(PublishedVersion)' == ''">
+    <ProjectReference Include="..\..\src\NextDotnet.ServerActions\NextDotnet.ServerActions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(PublishedVersion)' != ''">
+    <PackageReference Include="NextDotnet.ServerActions" Version="$(PublishedVersion)" />
+  </ItemGroup>
+
+</Project>

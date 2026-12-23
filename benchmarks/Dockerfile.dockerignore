@@ -1,0 +1,14 @@
+# Only what the image builds from, without anything a build left on the host.
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/.next
+**/next-env.d.ts
+**/*.tsbuildinfo
+**/*.tgz
+.git
+demo
+docs
+docs-site
+benchmarks/results
