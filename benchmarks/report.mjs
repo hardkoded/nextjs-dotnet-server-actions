@@ -127,6 +127,14 @@ const hop = Object.keys(WORKLOADS).map((w) => {
   return `| ${WORKLOADS[w][0]} | ${times(paired('remote', 'node', w))} | ${times(paired('dotnet', 'remote', w))} | ${(cpu('remote') - cpu('node')).toFixed(3)} | ${(cpu('dotnet') - cpu('remote')).toFixed(3)} |`
 })
 
+// The simulated and database workloads together, without ping (no work) and primes (CPU only).
+const io = ['lookup', 'mixed', 'db', 'serial', 'parallel', 'api']
+const spread = (b) => {
+  const ratios = io.map((w) => paired('dotnet', b, w).ratio)
+  return `${Math.min(...ratios).toFixed(2)}× to ${Math.max(...ratios).toFixed(2)}×`
+}
+const againstGo = Object.keys(WORKLOADS).map((w) => `| ${WORKLOADS[w][0]} | ${times(paired('dotnet', 'go', w))} |`)
+
 const page = `---
 title: Benchmarks
 description: Node, Go and .NET behind Next.js, running the same work. What moving an action to C# costs or gains, including where .NET loses.
@@ -150,6 +158,14 @@ Read the ratios as indications and run it yourself before you decide on them.
 ${data.date.slice(0, 10)} · ${machine.cpu}, ${machine.logicalCpus} logical CPUs · Next.js ${versions.next} · Node ${versions.node} · ${versions.go} · Morph ${versions.morph} · .NET ${versions.dotnet} · ${versions.postgres.replace(/ \(Debian.*/, '')} ·
 library from ${data.packages} · commit \`${data.commit.slice(0, 8)}\` ·
 [raw results](https://github.com/hardkoded/nextjs-dotnet-server-actions/blob/main/benchmarks/results/results.json)
+
+## In short
+
+For the workloads that read a database or wait for I/O, .NET through this library serves:
+
+- ${spread('node')} the requests per second of Node in process;
+- ${spread('remote')} the requests per second of Node to Node, which makes the same extra hop;
+- ${spread('go')} the requests per second of Go with Morph, which runs in a worker of Next.js.
 
 ## What is compared
 
@@ -175,9 +191,18 @@ ${list(comparisons.filter((c) => c.high < 1), 'Nowhere in this run.').join('\n')
 
 ${list(comparisons.filter((c) => c.low > 1), 'Nowhere in this run.').join('\n')}
 
+Node runs JavaScript on one thread, so for CPU work a second process also brings a second core.
+Compare with *Node to Node* before you credit the language.
+
 ## Where the run cannot tell
 
 ${list(comparisons.filter((c) => c.low <= 1 && c.high >= 1), 'Nowhere: every difference above is larger than the noise.').join('\n')}
+
+## Against Go
+
+| Workload | .NET compared with Go (Morph): requests/s |
+| --- | ---: |
+${againstGo.join('\n')}
 
 ## The hop, and .NET with this library
 
@@ -218,6 +243,7 @@ ${['ping', 'mixed'].map((w) => `### Server Action, ${w}\n\n${measurements(ACTION
 - Every response is compared with the expected JSON. One mismatch stops the run.
 - Requests per second, latency, CPU and memory are medians of the rounds. CPU and memory are summed over all serving processes. Memory is resident memory, which counts shared pages twice.
 - Ratios are paired within a round: the geometric mean with a 95% Student t interval.
+- One \`next start\` process, not one for each core.
 - One loopback machine. No cold starts and no network between services. Don't compare these numbers with numbers from another machine, including Morph's published ones.
 
 Run it yourself with \`benchmarks/run.sh\`; see the

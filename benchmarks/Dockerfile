@@ -25,7 +25,9 @@ RUN if [ -n "$PACKAGES" ]; then \
       npm ci && npm pack -w @hardkoded/nextjs-dotnet-server-actions --pack-destination /tmp; \
     fi && mv /tmp/hardkoded-nextjs-dotnet-server-actions-*.tgz benchmarks/runtime.tgz
 RUN cd benchmarks/web && npm ci --no-audit --no-fund && npm install --no-save --no-package-lock --no-audit --no-fund ../runtime.tgz && npm run build && cp ../node-server/server.ts .
-RUN cd benchmarks/load && go build -o /tmp/load . && cd /work
+# The tests of the load generator and of the simulated waits.
+RUN cd benchmarks/web && node --test tests/workflow.mjs && go test ./src/app/api/go/workflow
+RUN cd benchmarks/load && go test ./... && go build -o /tmp/load . && cd /work
 USER root
 RUN mv /tmp/load /usr/local/bin/load
 USER postgres

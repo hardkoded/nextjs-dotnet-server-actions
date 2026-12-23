@@ -147,6 +147,7 @@ func measure(cases []request, workers []*http.Client, duration time.Duration) sa
 	start := time.Now()
 	for i, client := range workers {
 		group.Go(func() {
+			// Each client keeps its own stride, so that two do not ask for the same ID in turn.
 			for j := i; time.Since(start) < duration; j += len(workers) {
 				before := time.Now()
 				cases[j%len(cases)].check(client)

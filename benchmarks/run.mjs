@@ -229,6 +229,7 @@ async function trial(name, workload) {
     }
     const last = sample(pids)
     if (load.exitCode !== 0) throw new Error(`The load of ${name} ${workload} failed.`)
+    if (last.processes !== first.processes) throw new Error(`The processes of ${name} changed during the measurement.`)
     const measured = JSON.parse((await output).value)
     memory.sort((a, b) => a - b)
     return {

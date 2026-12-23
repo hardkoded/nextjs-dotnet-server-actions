@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1120" role="img" aria-label="Median requests per second (higher is better)">
+<rect width="720" height="1120" rx="12" fill="#ffffff" stroke="#e5e5e5"/>
+<g fill="#111111" font-family="system-ui,sans-serif">
+<text x="24" y="30" font-size="17" font-weight="700">Median requests per second (higher is better)</text>
+<text x="24" y="56" font-size="15" font-weight="600">ping</text>
+<text x="24" y="80" font-size="13">Node</text>
+<rect x="200" y="70" width="33.6" height="13" rx="3" fill="#3a5fcd"/>
+<text x="241.6" y="81" font-size="12">1,154</text>
+<text x="24" y="99" font-size="13">Go (Morph)</text>
+<rect x="200" y="89" width="73.2" height="13" rx="3" fill="#0097bd"/>
+<text x="281.2" y="100" font-size="12">2,515</text>
+<text x="24" y="118" font-size="13">.NET (this library)</text>
+<rect x="200" y="108" width="21.2" height="13" rx="3" fill="#7b3fd1"/>
+<text x="229.2" y="119" font-size="12">729</text>
+<text x="24" y="137" font-size="13">Node to Node</text>
+<rect x="200" y="127" width="22.3" height="13" rx="3" fill="#8a8f98"/>
+<text x="230.3" y="138" font-size="12">768</text>
+<text x="24" y="156" font-size="13">.NET direct</text>
+<rect x="200" y="146" width="440.0" height="13" rx="3" fill="#2e9e6b"/>
+<text x="648.0" y="157" font-size="12">15,118</text>
+<text x="24" y="189" font-size="15" font-weight="600">lookup</text>
+<text x="24" y="213" font-size="13">Node</text>
+<rect x="200" y="203" width="71.5" height="13" rx="3" fill="#3a5fcd"/>
+<text x="279.5" y="214" font-size="12">960</text>
+<text x="24" y="232" font-size="13">Go (Morph)</text>
+<rect x="200" y="222" width="193.8" height="13" rx="3" fill="#0097bd"/>
+<text x="401.8" y="233" font-size="12">2,604</text>
+<text x="24" y="251" font-size="13">.NET (this library)</text>
+<rect x="200" y="241" width="48.7" height="13" rx="3" fill="#7b3fd1"/>
+<text x="256.7" y="252" font-size="12">655</text>
+<text x="24" y="270" font-size="13">Node to Node</text>
+<rect x="200" y="260" width="52.7" height="13" rx="3" fill="#8a8f98"/>
+<text x="260.7" y="271" font-size="12">708</text>
+<text x="24" y="289" font-size="13">.NET direct</text>
+<rect x="200" y="279" width="440.0" height="13" rx="3" fill="#2e9e6b"/>
+<text x="648.0" y="290" font-size="12">5,911</text>
+<text x="24" y="322" font-size="15" font-weight="600">mixed</text>
+<text x="24" y="346" font-size="13">Node</text>
+<rect x="200" y="336" width="84.3" height="13" rx="3" fill="#3a5fcd"/>
+<text x="292.3" y="347" font-size="12">861</text>
+<text x="24" y="365" font-size="13">Go (Morph)</text>
+<rect x="200" y="355" width="227.3" height="13" rx="3" fill="#0097bd"/>
+<text x="435.3" y="366" font-size="12">2,320</text>
+<text x="24" y="384" font-size="13">.NET (this library)</text>
+<rect x="200" y="374" width="57.6" height="13" rx="3" fill="#7b3fd1"/>
+<text x="265.6" y="385" font-size="12">588</text>
+<text x="24" y="403" font-size="13">Node to Node</text>
+<rect x="200" y="393" width="56.2" height="13" rx="3" fill="#8a8f98"/>
+<text x="264.2" y="404" font-size="12">574</text>
+<text x="24" y="422" font-size="13">.NET direct</text>
+<rect x="200" y="412" width="440.0" height="13" rx="3" fill="#2e9e6b"/>
+<text x="648.0" y="423" font-size="12">4,491</text>
+<text x="24" y="455" font-size="15" font-weight="600">primes</text>
+<text x="24" y="479" font-size="13">Node</text>
+<rect x="200" y="469" width="79.4" height="13" rx="3" fill="#3a5fcd"/>
+<text x="287.4" y="480" font-size="12">325</text>
+<text x="24" y="498" font-size="13">Go (Morph)</text>
+<rect x="200" y="488" width="109.3" height="13" rx="3" fill="#0097bd"/>
+<text x="317.3" y="499" font-size="12">447</text>
+<text x="24" y="517" font-size="13">.NET (this library)</text>
+<rect x="200" y="507" width="142.7" height="13" rx="3" fill="#7b3fd1"/>
+<text x="350.7" y="518" font-size="12">583</text>
+<text x="24" y="536" font-size="13">Node to Node</text>
+<rect x="200" y="526" width="134.5" height="13" rx="3" fill="#8a8f98"/>
+<text x="342.5" y="537" font-size="12">550</text>
+<text x="24" y="555" font-size="13">.NET direct</text>
+<rect x="200" y="545" width="440.0" height="13" rx="3" fill="#2e9e6b"/>
+<text x="648.0" y="556" font-size="12">1,799</text>
+<text x="24" y="588" font-size="15" font-weight="600">simulated query</text>
+<text x="24" y="612" font-size="13">Node</text>
+<rect x="200" y="602" width="55.6" height="13" rx="3" fill="#3a5fcd"/>
+<text x="263.6" y="613" font-size="12">1,339</text>
+<text x="24" y="631" font-size="13">Go (Morph)</text>
+<rect x="200" y="621" width="111.6" height="13" rx="3" fill="#0097bd"/>
+<text x="319.6" y="632" font-size="12">2,688</text>
+<text x="24" y="650" font-size="13">.NET (this library)</text>
+<rect x="200" y="640" width="27.9" height="13" rx="3" fill="#7b3fd1"/>
+<text x="235.9" y="651" font-size="12">672</text>
+<text x="24" y="669" font-size="13">Node to Node</text>
+<rect x="200" y="659" width="29.6" height="13" rx="3" fill="#8a8f98"/>
+<text x="237.6" y="670" font-size="12">712</text>
+<text x="24" y="688" font-size="13">.NET direct</text>
+<rect x="200" y="678" width="440.0" height="13" rx="3" fill="#2e9e6b"/>
+<text x="648.0" y="689" font-size="12">10,593</text>
+<text x="24" y="721" font-size="15" font-weight="600">sequential queries</text>
+<text x="24" y="745" font-size="13">Node</text>
+<rect x="200" y="735" width="133.9" height="13" rx="3" fill="#3a5fcd"/>
+<text x="341.9" y="746" font-size="12">1,244</text>
+<text x="24" y="764" font-size="13">Go (Morph)</text>
+<rect x="200" y="754" width="250.4" height="13" rx="3" fill="#0097bd"/>
+<text x="458.4" y="765" font-size="12">2,326</text>
+<text x="24" y="783" font-size="13">.NET (this library)</text>
+<rect x="200" y="773" width="67.9" height="13" rx="3" fill="#7b3fd1"/>
+<text x="275.9" y="784" font-size="12">631</text>
+<text x="24" y="802" font-size="13">Node to Node</text>
+<rect x="200" y="792" width="74.8" height="13" rx="3" fill="#8a8f98"/>
+<text x="282.8" y="803" font-size="12">695</text>
+<text x="24" y="821" font-size="13">.NET direct</text>
+<rect x="200" y="811" width="440.0" height="13" rx="3" fill="#2e9e6b"/>
+<text x="648.0" y="822" font-size="12">4,088</text>
+<text x="24" y="854" font-size="15" font-weight="600">parallel queries</text>
+<text x="24" y="878" font-size="13">Node</text>
+<rect x="200" y="868" width="60.7" height="13" rx="3" fill="#3a5fcd"/>
+<text x="268.7" y="879" font-size="12">1,429</text>
+<text x="24" y="897" font-size="13">Go (Morph)</text>
+<rect x="200" y="887" width="102.6" height="13" rx="3" fill="#0097bd"/>
+<text x="310.6" y="898" font-size="12">2,413</text>
+<text x="24" y="916" font-size="13">.NET (this library)</text>
+<rect x="200" y="906" width="26.6" height="13" rx="3" fill="#7b3fd1"/>
+<text x="234.6" y="917" font-size="12">626</text>
+<text x="24" y="935" font-size="13">Node to Node</text>
+<rect x="200" y="925" width="28.8" height="13" rx="3" fill="#8a8f98"/>
+<text x="236.8" y="936" font-size="12">678</text>
+<text x="24" y="954" font-size="13">.NET direct</text>
+<rect x="200" y="944" width="440.0" height="13" rx="3" fill="#2e9e6b"/>
+<text x="648.0" y="955" font-size="12">10,353</text>
+<text x="24" y="987" font-size="15" font-weight="600">external API</text>
+<text x="24" y="1011" font-size="13">Node</text>
+<rect x="200" y="1001" width="232.5" height="13" rx="3" fill="#3a5fcd"/>
+<text x="440.5" y="1012" font-size="12">1,257</text>
+<text x="24" y="1030" font-size="13">Go (Morph)</text>
+<rect x="200" y="1020" width="375.5" height="13" rx="3" fill="#0097bd"/>
+<text x="583.5" y="1031" font-size="12">2,030</text>
+<text x="24" y="1049" font-size="13">.NET (this library)</text>
+<rect x="200" y="1039" width="126.6" height="13" rx="3" fill="#7b3fd1"/>
+<text x="334.6" y="1050" font-size="12">685</text>
+<text x="24" y="1068" font-size="13">Node to Node</text>
+<rect x="200" y="1058" width="131.3" height="13" rx="3" fill="#8a8f98"/>
+<text x="339.3" y="1069" font-size="12">710</text>
+<text x="24" y="1087" font-size="13">.NET direct</text>
+<rect x="200" y="1077" width="440.0" height="13" rx="3" fill="#2e9e6b"/>
+<text x="648.0" y="1088" font-size="12">2,379</text>
+</g></svg>
