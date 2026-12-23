@@ -12,6 +12,10 @@ rewrite exposes them, and only `web` has one. A service binding gives `web` the 
 `api` in `DOTNET_ACTIONS_URL`, which is the variable the runtime already reads. So browsers reach
 the backend only through Server Actions.
 
+## With a coding agent
+
+The [`dotnet-server-actions-deploy-vercel` skill](../.claude/skills/dotnet-server-actions-deploy-vercel/SKILL.md) teaches an agent to deploy your own app this way: it writes `vercel.json` and the `Dockerfile` for your folders, sets up the secret, and checks a call end to end. Copy the `.claude/skills/dotnet-server-actions-deploy-vercel` folder into your app.
+
 ## Steps
 
 1. Import the repository in Vercel, with the repository root as the project root.
@@ -33,7 +37,8 @@ the backend only through Server Actions.
   instances, so the todos reset. ASP.NET Core also creates its cookie encryption keys per instance,
   so a sign-in can stop being valid. A real app needs a database and a
   [persisted Data Protection key ring](https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview).
-- **The container listens on `$PORT`**, which the Dockerfile passes to Kestrel.
+- **The container listens on `$PORT`, or on 80**, where Vercel sends requests. The Dockerfile
+  passes it to Kestrel.
 - **Each service builds from its own folder.** The demo uses the published NuGet and npm packages,
   so neither service needs the rest of the repository.
 

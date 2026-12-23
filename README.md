@@ -151,7 +151,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | `docs/protocol.md` | The wire protocol. |
 | `docs-site` | The documentation site. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel. |
-| `.claude/skills/dotnet-server-actions` | The skill for agents that use the library. |
+| `.claude/skills/` | The skills for agents that use the library. |
 | `AGENTS.md` | The guide for agents that work on this repository. |
 
 ### Run the demo
@@ -173,7 +173,9 @@ Open http://localhost:3000.
 ### Deploy
 
 `vercel.json` deploys the demo to Vercel as two services: the Next.js app, and the backend as a
-private container. See [docs/deploying-to-vercel.md](docs/deploying-to-vercel.md).
+private container. See [docs/deploying-to-vercel.md](docs/deploying-to-vercel.md). To deploy your own
+app with a coding agent, use the
+[`dotnet-server-actions-deploy-vercel`](.claude/skills/dotnet-server-actions-deploy-vercel/SKILL.md) skill.
 
 ### Test
 
@@ -188,7 +190,8 @@ npm install && npm test
 ## For coding agents
 
 - **Using the library:** the skill in `.claude/skills/dotnet-server-actions` teaches an agent how to
-  write and call actions. Copy that folder into an app that uses the library.
+  write and call actions, and the one in `.claude/skills/dotnet-server-actions-deploy-vercel` how to
+  deploy the app to Vercel. Copy those folders into an app that uses the library.
 - **Working on this repository:** `AGENTS.md`.
 
 ## License
