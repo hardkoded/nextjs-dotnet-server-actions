@@ -62,3 +62,6 @@ dist/
 .next/
 next-env.d.ts
 *.tsbuildinfo
+
+# The docs site keeps its release notes in a folder named releases
+!docs-site/src/content/docs/releases/

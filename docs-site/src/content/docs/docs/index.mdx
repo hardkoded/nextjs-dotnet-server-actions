@@ -1,0 +1,79 @@
+---
+title: Documentation
+description: Next.js Server Actions written in C#. Mark a method with [ServerAction] and call it from React as a typed async function.
+sidebar:
+  label: Docs
+  order: 0
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+NextDotnet.ServerActions lets you write [Next.js Server Actions](https://nextjs.org/docs/app/guides/server-actions) in C#. Mark a method with `[ServerAction]` and call it from React as a typed async function: in a `<form action>`, with `useActionState`, from an event handler, or from a server component.
+
+```csharp
+[Authorize]
+public sealed class TodoActions(TodoStore store, ServerActionContext context)
+{
+    [ServerAction]
+    public ActionState<Todo> AddTodo(ActionState<Todo>? previous, [FormData] AddTodoForm form)
+    {
+        var todo = store.Add(context.User.Identity!.Name!, form.Title!, form.Priority);
+        context.RevalidatePath("/");
+        return ActionState.Success(todo, "Added.");
+    }
+}
+```
+
+```tsx
+'use client'
+import { useActionState } from 'react'
+import { addTodo } from '@/actions/todo' // generated from the C# above
+
+export function AddTodoForm() {
+  const [state, action, pending] = useActionState(addTodo, null)
+  return (
+    <form action={action}>
+      <input name="title" />
+      <p>{state?.fieldErrors?.title}</p>
+      <button disabled={pending}>Add</button>
+    </form>
+  )
+}
+```
+
+## How it works
+
+```
+browser ──Server Action──▶ Next.js server ──POST /_server-actions/todo/addTodo──▶ ASP.NET Core
+```
+
+1. The backend finds the `[ServerAction]` methods and writes a `'use server'` TypeScript file per class, with a typed function per method, plus a `types.ts` with your records and enums.
+2. Those functions are real Server Actions, so everything React and Next.js do with one still applies: progressive enhancement of forms, pending states, the CSRF check, one round trip that returns the result and the re-rendered page.
+3. Each function forwards its arguments to the backend with the cookies of the browser request.
+4. The response carries the result and what the method asked for: `revalidatePath`, `revalidateTag`, `updateTag`, `refresh`, `redirect`, and cookies. The Next.js server applies them.
+
+The two halves ship together, at the same version:
+
+| Package | Where | What |
+| --- | --- | --- |
+| [NextDotnet.ServerActions](https://www.nuget.org/packages/NextDotnet.ServerActions) | NuGet | The ASP.NET Core endpoint and the TypeScript generator. Targets `net8.0` and `net10.0`. |
+| [@hardkoded/nextjs-dotnet-server-actions](https://www.npmjs.com/package/@hardkoded/nextjs-dotnet-server-actions) | npm | The Next.js runtime the generated code imports. Needs Next.js 15 or later. |
+
+## Guides
+
+<CardGrid>
+  <LinkCard title="Quickstart" href={`${import.meta.env.BASE_URL}quickstart/`} description="Install both packages, write an action, call it from React." />
+  <LinkCard title="Writing actions" href={`${import.meta.env.BASE_URL}writing-actions/`} description="Naming, parameters, services, and return types." />
+  <LinkCard title="Forms" href={`${import.meta.env.BASE_URL}forms/`} description="Bind FormData to a class, read files, use useActionState." />
+  <LinkCard title="Errors and validation" href={`${import.meta.env.BASE_URL}errors/`} description="ActionState, DataAnnotations, ServerActionException." />
+  <LinkCard title="Cache, redirects and cookies" href={`${import.meta.env.BASE_URL}effects/`} description="revalidatePath, updateTag, redirect, and cookies from C#." />
+  <LinkCard title="Calling from React" href={`${import.meta.env.BASE_URL}calling-from-react/`} description="Forms, event handlers, and server components." />
+  <LinkCard title="Generated TypeScript" href={`${import.meta.env.BASE_URL}typescript/`} description="What the generator writes and how C# types map." />
+  <LinkCard title="Security" href={`${import.meta.env.BASE_URL}security/`} description="Authorization, the shared secret, and what Next.js checks." />
+  <LinkCard title="Configuration" href={`${import.meta.env.BASE_URL}configuration/`} description="ServerActionsOptions and the environment variables of Next.js." />
+  <LinkCard title="Deploying to Vercel" href={`${import.meta.env.BASE_URL}deploying-to-vercel/`} description="One project, a Next.js service and a .NET container." />
+  <LinkCard title="Troubleshooting" href={`${import.meta.env.BASE_URL}troubleshooting/`} description="Error codes and the usual causes." />
+  <LinkCard title="API reference" href={`${import.meta.env.BASE_URL}api/`} description="Generated from the NextDotnet.ServerActions library." />
+</CardGrid>
+
+The idea of generating the client from the backend code comes from [Morph](https://github.com/morphtools/morph), which does it for Go route handlers.
