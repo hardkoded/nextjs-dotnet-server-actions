@@ -43,14 +43,28 @@ export function AddTodoForm() {
 
 ## How it works
 
+The backend finds the `[ServerAction]` methods and writes a `'use server'` TypeScript file per class, with a typed function per method, plus a `types.ts` with your records and enums. Those functions are real Server Actions, so everything React and Next.js do with one still applies: progressive enhancement of forms, pending states and the CSRF check.
+
+### How a call travels
+
 ```
-browser ──Server Action──▶ Next.js server ──POST /_server-actions/todo/addTodo──▶ ASP.NET Core
+Browser
+  │  1. POST to the page (a normal Next.js Server Action)
+  ▼
+Next.js server
+  │  2. POST {DOTNET_ACTIONS_URL}/_server-actions/{group}/{name}
+  ▼
+ASP.NET Core backend
 ```
 
-1. The backend finds the `[ServerAction]` methods and writes a `'use server'` TypeScript file per class, with a typed function per method, plus a `types.ts` with your records and enums.
-2. Those functions are real Server Actions, so everything React and Next.js do with one still applies: progressive enhancement of forms, pending states, the CSRF check, one round trip that returns the result and the re-rendered page.
-3. Each function forwards its arguments to the backend with the cookies of the browser request.
-4. The response carries the result and what the method asked for: `revalidatePath`, `revalidateTag`, `updateTag`, `refresh`, `redirect`, and cookies. The Next.js server applies them.
+1. **Browser to Next.js:** an ordinary Server Action request. The browser never sees the address of the backend.
+2. **Next.js to .NET:** the generated function calls the backend with `fetch`. It sends the arguments, the cookies and the `Authorization` header of the browser request (plus `accept-language`, `user-agent` and `x-forwarded-for`), and the shared secret (`DOTNET_ACTIONS_SECRET`).
+3. **.NET to Next.js:** the backend checks the secret, runs the C# method, and answers with JSON that holds the result or the error, and the effects: `revalidatePath`, `revalidateTag`, `updateTag`, `refresh`, `redirect`. Cookies travel as `Set-Cookie` headers.
+4. **Next.js to browser:** Next.js sets the cookies, applies the effects, and returns the result, with the re-rendered page when an effect calls for it, in one round trip.
+
+A server component that calls an action while it renders takes only steps 2 and 3. It can read, but it [can't set cookies](/calling-from-react/#from-a-server-component) or revalidate.
+
+The Next.js server is not a reverse proxy: it does not pass the browser's request on, it makes its own. That is what lets C# ask for things such as `revalidatePath`, and lets the backend stay private. The cost is one more network hop per action. The [wire protocol](/protocol/) has the request and the response in detail.
 
 The two halves ship together, at the same version:
 

@@ -12,6 +12,23 @@ rewrite exposes them, and only `web` has one. A service binding gives `web` the 
 `api` in `DOTNET_ACTIONS_URL`, which is the variable the runtime already reads. So browsers reach
 the backend only through Server Actions.
 
+## How a call travels
+
+There is no reverse proxy in front of the backend: the Next.js server makes its own request.
+
+```
+Browser
+  │  1. POST to the page (a normal Next.js Server Action)
+  ▼
+Next.js service "web"   ← the only public one
+  │  2. POST {DOTNET_ACTIONS_URL}/_server-actions/{group}/{name}
+  │     over Vercel's private service binding
+  ▼
+.NET container "api"    ← private
+```
+
+The backend answers with JSON, and Next.js applies its effects and cookies and answers the browser. See [How a call travels](https://www.hardkoded.com/nextjs-dotnet-server-actions/docs/#how-a-call-travels) for each step, and [Exposing other endpoints](https://www.hardkoded.com/nextjs-dotnet-server-actions/deploying-to-vercel/#exposing-other-endpoints) before you add a rewrite to `api`.
+
 ## With a coding agent
 
 The [`dotnet-server-actions-deploy-vercel` skill](../.claude/skills/dotnet-server-actions-deploy-vercel/SKILL.md) teaches an agent to deploy your own app this way: it writes `vercel.json` and the `Dockerfile` for your folders, sets up the secret, and checks a call end to end. Copy the `.claude/skills/dotnet-server-actions-deploy-vercel` folder into your app.

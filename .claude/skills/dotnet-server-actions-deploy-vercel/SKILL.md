@@ -56,10 +56,31 @@ are in different repositories, stop and ask: services deploy from one.
 - `root` is relative to `vercel.json`. `entrypoint` is relative to the service's `root`.
 - **Add no rewrite to `api`.** A service without one is private, so browsers reach the backend only
   through Server Actions. If the backend also serves public routes (a REST API, webhooks, an OAuth
-  callback), ask before exposing them, and rewrite only those paths, above the catch-all.
-  `/_server-actions` must never be one of them.
+  callback, a SignalR hub), ask before exposing them: see below.
 - With `services`, settings such as `framework`, `buildCommand` and `installCommand` go inside a
   service, not at the top level.
+
+### Exposing other endpoints
+
+The Next.js server is not a reverse proxy: it makes its own request to the backend for each action.
+A rewrite to `api` is one, from the browser straight to .NET. Once the user agrees, rewrite only the
+public paths, above the catch-all:
+
+```json
+"rewrites": [
+  { "source": "/api/(.*)", "destination": { "service": "api" } },
+  { "source": "/(.*)", "destination": { "service": "web" } }
+]
+```
+
+- The backend receives the original path, so its endpoint must be mapped at `/api/...`. Check that
+  the Next.js app has no route under that path: it would stop receiving those requests.
+- The shared secret protects only the actions. Each exposed endpoint needs its own authorization,
+  and protection against cross-site requests if it changes data and uses cookies.
+- No rewrite may send `/_server-actions` (or the `RoutePrefix` of the app) to `api`.
+- WebSockets and SignalR through such a rewrite are untested. Connections close at the function's
+  maximum duration, and SignalR with several instances needs sticky sessions and a backplane. Tell
+  the user, and verify on a preview deployment.
 
 ## 3. The backend's `Dockerfile`
 
