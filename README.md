@@ -176,7 +176,9 @@ Open http://localhost:3000.
 ### Deploy
 
 `vercel.json` deploys the demo to Vercel as two services: the Next.js app, and the backend as a
-private container. See [docs/deploying-to-vercel.md](docs/deploying-to-vercel.md).
+private container. See [docs/deploying-to-vercel.md](docs/deploying-to-vercel.md). To deploy your own
+app with a coding agent, use the
+[`dotnet-server-actions-deploy-vercel`](.claude/skills/dotnet-server-actions-deploy-vercel/SKILL.md) skill.
 
 ### Test
 
@@ -194,7 +196,8 @@ npm install && npm test
   agent to add it to a Next.js app and an ASP.NET Core backend, creating the half that is missing.
   Copy that folder into your project, or into `~/.claude/skills` to start from an empty folder.
 - **Using the library:** the skill in `.claude/skills/dotnet-server-actions` teaches an agent how to
-  write and call actions. Copy that folder into an app that uses the library.
+  write and call actions, and the one in `.claude/skills/dotnet-server-actions-deploy-vercel` how to
+  deploy the app to Vercel. Copy those folders into an app that uses the library.
 - **Working on this repository:** `AGENTS.md`.
 
 ## License
