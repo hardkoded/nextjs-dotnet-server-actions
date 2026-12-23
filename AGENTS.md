@@ -21,6 +21,7 @@ that sets the library up in such an app, and
 | `docs/protocol.md` | The contract between the two halves. |
 | `docs-site` | The documentation site (Astro Starlight), published at https://www.hardkoded.com/nextjs-dotnet-server-actions/. See `docs-site/README.md`. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel; see `docs/deploying-to-vercel.md`. |
+| `infra/azure`, `demo/web/Dockerfile` | Deployment of the demo to Azure Container Apps, with `demo/api/Dockerfile`; see `docs/deploying-to-azure.md`. |
 
 Inside the library:
 
@@ -76,7 +77,8 @@ regenerates `demo/web/src/actions`: do not commit what an unreleased generator w
   `Program.cs`, variables, the generate command) updates the setup skill, the README and the
   quickstart.
 - **Keep the deploy skill true.** A change to how the demo deploys (`vercel.json`, the
-  `Dockerfile`, the variables) updates the deploy skill and both Vercel pages.
+  `Dockerfile`, the variables) updates the deploy skill and both Vercel pages. A change to how it deploys to
+  Azure (`infra/azure`, the Dockerfiles, the variables) updates both Azure pages.
 - **Keep the usage skill true.** A change to the public API or to the generated code updates
   `.claude/skills/dotnet-server-actions/SKILL.md`, the README and the guides in `docs-site/src/content/docs/`.
   A change to public members also regenerates the API reference with `npm run api --prefix docs-site`;

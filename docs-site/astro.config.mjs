@@ -66,6 +66,7 @@ export default defineConfig({
                         { label: "Security", slug: "security" },
                         { label: "Configuration", slug: "configuration" },
                         { label: "Deploying to Vercel", slug: "deploying-to-vercel" },
+                        { label: "Deploying to Azure", slug: "deploying-to-azure" },
                         { label: "Troubleshooting", slug: "troubleshooting" },
                     ],
                 },
