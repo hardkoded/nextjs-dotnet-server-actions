@@ -60,6 +60,9 @@ The idea of generating the client from the backend code comes from
 
 ## Getting started
 
+A coding agent can do these steps for you, with the
+[`dotnet-server-actions-init`](.claude/skills/dotnet-server-actions-init/SKILL.md) skill.
+
 ### Backend
 
 ```bash
@@ -151,7 +154,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | `docs/protocol.md` | The wire protocol. |
 | `docs-site` | The documentation site. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel. |
-| `.claude/skills/` | The skills for agents that use the library. |
+| `.claude/skills/` | The skills for agents that set up and use the library. |
 | `AGENTS.md` | The guide for agents that work on this repository. |
 
 ### Run the demo
@@ -189,6 +192,9 @@ npm install && npm test
 
 ## For coding agents
 
+- **Setting up the library:** the skill in `.claude/skills/dotnet-server-actions-init` teaches an
+  agent to add it to a Next.js app and an ASP.NET Core backend, creating the half that is missing.
+  Copy that folder into your project, or into `~/.claude/skills` to start from an empty folder.
 - **Using the library:** the skill in `.claude/skills/dotnet-server-actions` teaches an agent how to
   write and call actions, and the one in `.claude/skills/dotnet-server-actions-deploy-vercel` how to
   deploy the app to Vercel. Copy those folders into an app that uses the library.
