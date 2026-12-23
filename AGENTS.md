@@ -8,7 +8,8 @@ This file is about working on the library. How to *use* it (writing and calling 
 demo does) is the skill in `.claude/skills/dotnet-server-actions/SKILL.md`, which is also what
 apps that use the library copy. `.claude/skills/dotnet-server-actions-init/SKILL.md` is the skill
 that sets the library up in such an app, and
-`.claude/skills/dotnet-server-actions-deploy-vercel/SKILL.md` the skill to deploy it to Vercel.
+`.claude/skills/dotnet-server-actions-deploy-vercel/SKILL.md` and
+`.claude/skills/dotnet-server-actions-deploy-azure/SKILL.md` the skills to deploy it to Vercel or Azure.
 
 ## Layout
 
@@ -78,7 +79,7 @@ regenerates `demo/web/src/actions`: do not commit what an unreleased generator w
   quickstart.
 - **Keep the deploy skill true.** A change to how the demo deploys (`vercel.json`, the
   `Dockerfile`, the variables) updates the deploy skill and both Vercel pages. A change to how it deploys to
-  Azure (`infra/azure`, the Dockerfiles, the variables) updates both Azure pages.
+  Azure (`infra/azure`, the Dockerfiles, the variables) updates the Azure deploy skill and both Azure pages.
 - **Keep the usage skill true.** A change to the public API or to the generated code updates
   `.claude/skills/dotnet-server-actions/SKILL.md`, the README and the guides in `docs-site/src/content/docs/`.
   A change to public members also regenerates the API reference with `npm run api --prefix docs-site`;

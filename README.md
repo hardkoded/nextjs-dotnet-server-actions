@@ -182,7 +182,8 @@ app with a coding agent, use the
 [`dotnet-server-actions-deploy-vercel`](.claude/skills/dotnet-server-actions-deploy-vercel/SKILL.md) skill.
 
 `infra/azure` deploys the demo to Azure Container Apps, with the backend on internal ingress. See
-[docs/deploying-to-azure.md](docs/deploying-to-azure.md).
+[docs/deploying-to-azure.md](docs/deploying-to-azure.md). To deploy your own app with a coding agent,
+use the [`dotnet-server-actions-deploy-azure`](.claude/skills/dotnet-server-actions-deploy-azure/SKILL.md) skill.
 
 ### Test
 
@@ -200,8 +201,9 @@ npm install && npm test
   agent to add it to a Next.js app and an ASP.NET Core backend, creating the half that is missing.
   Copy that folder into your project, or into `~/.claude/skills` to start from an empty folder.
 - **Using the library:** the skill in `.claude/skills/dotnet-server-actions` teaches an agent how to
-  write and call actions, and the one in `.claude/skills/dotnet-server-actions-deploy-vercel` how to
-  deploy the app to Vercel. Copy those folders into an app that uses the library.
+  write and call actions, and the ones in `.claude/skills/dotnet-server-actions-deploy-vercel` and
+  `.claude/skills/dotnet-server-actions-deploy-azure` how to deploy the app to Vercel or Azure.
+  Copy those folders into an app that uses the library.
 - **Working on this repository:** `AGENTS.md`.
 
 ## License
