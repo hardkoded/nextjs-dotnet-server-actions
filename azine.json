@@ -1,0 +1,40 @@
+{
+  "formatVersion": 2,
+  "template": true,
+  "azineVersion": "0.1.4",
+  "name": "nextdotnet",
+  "apps": [
+    {
+      "name": "nextdotnet-api",
+      "path": "demo/api",
+      "target": "container-apps",
+      "framework": "dockerfile",
+      "access": "internal",
+      "cpu": 0.25,
+      "memory": "0.5Gi",
+      "minReplicas": 1,
+      "maxReplicas": 1,
+      "env": {
+        "DOTNET_ACTIONS_SECRET": ["production"]
+      }
+    },
+    {
+      "name": "nextdotnet-web",
+      "path": "demo/web",
+      "target": "container-apps",
+      "framework": "dockerfile",
+      "cpu": 0.5,
+      "memory": "1Gi",
+      "minReplicas": 1,
+      "maxReplicas": 3,
+      "env": {
+        "DOTNET_ACTIONS_URL": ["production", "preview"],
+        "DOTNET_ACTIONS_SECRET": ["production"]
+      },
+      "addresses": {
+        "DOTNET_ACTIONS_URL": { "app": "nextdotnet-api" }
+      }
+    }
+  ],
+  "stages": { "production": { "network": "default" } }
+}

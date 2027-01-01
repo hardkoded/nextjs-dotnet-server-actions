@@ -155,6 +155,7 @@ becomes `| null`. A `long` is a `number` in TypeScript, exact only up to 2^53.
 | `docs-site` | The documentation site. |
 | `vercel.json`, `demo/api/Dockerfile` | Deployment of the demo to Vercel. |
 | `infra/azure`, `demo/web/Dockerfile` | Deployment of the demo to Azure. |
+| `azine.json` | Deployment of the demo to Azure with azine, with both Dockerfiles. |
 | `.claude/skills/` | The skills for agents that set up and use the library. |
 | `AGENTS.md` | The guide for agents that work on this repository. |
 
@@ -185,6 +186,10 @@ app with a coding agent, use the
 [docs/deploying-to-azure.md](docs/deploying-to-azure.md). To deploy your own app with a coding agent,
 use the [`dotnet-server-actions-deploy-azure`](.claude/skills/dotnet-server-actions-deploy-azure/SKILL.md) skill.
 
+`azine.json` deploys the same setup with [azine](https://azine.dev), without Bicep. See
+[docs/deploying-to-azine.md](docs/deploying-to-azine.md). To deploy your own app with a coding agent,
+use the [`dotnet-server-actions-deploy-azine`](.claude/skills/dotnet-server-actions-deploy-azine/SKILL.md) skill.
+
 ### Test
 
 ```bash
@@ -201,8 +206,10 @@ npm install && npm test
   agent to add it to a Next.js app and an ASP.NET Core backend, creating the half that is missing.
   Copy that folder into your project, or into `~/.claude/skills` to start from an empty folder.
 - **Using the library:** the skill in `.claude/skills/dotnet-server-actions` teaches an agent how to
-  write and call actions, and the ones in `.claude/skills/dotnet-server-actions-deploy-vercel` and
-  `.claude/skills/dotnet-server-actions-deploy-azure` how to deploy the app to Vercel or Azure.
+  write and call actions, and the ones in `.claude/skills/dotnet-server-actions-deploy-vercel`,
+  `.claude/skills/dotnet-server-actions-deploy-azure` and
+  `.claude/skills/dotnet-server-actions-deploy-azine` how to deploy the app to Vercel, to Azure, or to
+  Azure with azine.
   Copy those folders into an app that uses the library.
 - **Working on this repository:** `AGENTS.md`.
 

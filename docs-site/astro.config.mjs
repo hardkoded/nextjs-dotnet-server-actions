@@ -67,6 +67,7 @@ export default defineConfig({
                         { label: "Configuration", slug: "configuration" },
                         { label: "Deploying to Vercel", slug: "deploying-to-vercel" },
                         { label: "Deploying to Azure", slug: "deploying-to-azure" },
+                        { label: "Deploying to Azure with azine", slug: "deploying-to-azine" },
                         { label: "Troubleshooting", slug: "troubleshooting" },
                     ],
                 },

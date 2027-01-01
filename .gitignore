@@ -39,6 +39,9 @@ ScaffoldingReadMe.txt
 # dotenv environment variables file
 .env
 
+# Where your own azine deployment runs: names and IDs, no secrets
+/azine.local.json
+
 # Others
 ~$*
 *~
