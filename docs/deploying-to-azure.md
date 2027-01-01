@@ -15,6 +15,8 @@ The backend has [internal ingress](https://learn.microsoft.com/azure/container-a
 
 `registry.bicep` creates a container registry and the identity that pulls from it. `apps.bicep` creates the rest: a Log Analytics workspace, the environment and the two apps. These resources cost money while they exist.
 
+To deploy the same setup without Bicep, see [Deploying the demo to Azure with azine](deploying-to-azine.md).
+
 ## With a coding agent
 
 The [`dotnet-server-actions-deploy-azure` skill](../.claude/skills/dotnet-server-actions-deploy-azure/SKILL.md) teaches an agent to deploy your own app this way: it writes the Bicep files and Dockerfiles for your folders, sets up the secret, and checks a call end to end. Copy the `.claude/skills/dotnet-server-actions-deploy-azure` folder into your app.
